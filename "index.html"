@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>किसान सेवा केंद्र | Yara Authorized Partner</title>
+  <style>
+    :root {
+      --primary: #15803d;
+      --primary-dark: #14532d;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header with Logo and Name */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+    }
+
+    .logo-badge {
+      width: 50px;
+      height: 50px;
+      background: var(--primary);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 24px;
+    }
+
+    .brand-text h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .brand-text p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .contact-nav a {
+      background: #25d366;
+      color: white;
+      text-decoration: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .contact-nav a:hover {
+      background: #128c7e;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    /* Product Grid */
+    .catalog {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 250px;
+      object-fit: contain;
+      background: #f1f5f9;
+      padding: 1rem;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .tag-npk { color: #15803d; }
+    .tag-fert { color: #2563eb; }
+    .tag-micro { color: #d97706; }
+    .tag-foliar { color: #0284c7; }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .card-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+    }
+
+    .price-value {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .btn-buy {
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-buy:hover {
+      background: var(--primary-dark);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Section with Logo and Name -->
+  <header>
+    <a href="#" class="brand">
+      <div class="logo-badge">क</div>
+      <div class="brand-text">
+        <h1>किसान सेवा केंद्र</h1>
+        <p>Yara Authorized Dealer</p>
+      </div>
+    </a>
+    <div class="contact-nav">
+      <a href="https://wa.me/917004652273" target="_blank">ऑर्डर करें</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h2>Yara Crop Nutrition Products</h2>
+    <p>बेहतर पैदावार के लिए भरोसेमंद खाद और उर्वरक</p>
+  </section>
+
+  <!-- Product Catalog -->
+  <main class="catalog">
+
+    <!-- Card 1 -->
+    <article class="card">
+      <img src="yara_complex.jpg" alt="YaraMila Complex" class="product-image">
+      <div class="card-body">
+        <span class="tag tag-npk">NPK FERTILIZER</span>
+        <h3 class="card-title">YaraMila Complex</h3>
+        <p class="card-desc">संतुलित NPK (12-11-18) जो शुरुआती बढ़त और फसल के विकास में मदद करता है।</p>
+        <div class="card-footer">
+          <span class="price-value">₹2,450</span>
+          <button class="btn-buy" onclick="window.open('https://wa.me/917004652273?text=मुझे%20YaraMila%20Complex%20चाहिए')">Order Now</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 2 -->
+    <article class="card">
+      <img src="yara_calcinit.jpg" alt="YaraTera Calcinit" class="product-image">
+      <div class="card-body">
+        <span class="tag tag-fert">FERTIGATION</span>
+        <h3 class="card-title">YaraTera Calcinit</h3>
+        <p class="card-desc">कैल्शियम नाइट्रेट जो फलों की गुणवत्ता बढ़ाता है और उन्हें फटने से रोकता है।</p>
+        <div class="card-footer">
+          <span class="price-value">₹1,950</span>
+          <button class="btn-buy" onclick="window.open('https://wa.me/917004652273?text=मुझे%20YaraTera%20Calcinit%20चाहिए')">Order Now</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 3 -->
+    <article class="card">
+      <img src="yara_bortrac.jpg" alt="YaraVita Bortrac" class="product-image">
+      <div class="card-body">
+        <span class="tag tag-micro">MICRONUTRIENT</span>
+        <h3 class="card-title">YaraVita Bortrac</h3>
+        <p class="card-desc">लिक्विड बोरॉन जो परागण और फूलों की सेटिंग को बेहतर बनाने में सहायक है।</p>
+        <div class="card-footer">
+          <span class="price-value">₹680</span>
+          <button class="btn-buy" onclick="window.open('https://wa.me/917004652273?text=मुझे%20YaraVita%20Bortrac%20चाहिए')">Order Now</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 4 -->
+    <article class="card">
+      <img src="yara_zintrac.jpg" alt="YaraVita Zintrac" class="product-image">
+      <div class="card-body">
+        <span class="tag tag-foliar">FOLIAR SUSPENSION</span>
+        <h3 class="card-title">YaraVita Zintrac</h3>
+        <p class="card-desc">प्रीमियम जिंक सस्पेंशन जो क्लोरोफिल के निर्माण और शुरुआती विकास में मददगार है।</p>
+        <div class="card-footer">
+          <span class="price-value">₹720</span>
+          <button class="btn-buy" onclick="window.open('https://wa.me/917004652273?text=मुझे%20YaraVita%20Zintrac%20चाहिए')">Order Now</button>
+        </div>
+      </div>
+    </article>
+
+  </main>
+</body>
+</html>
