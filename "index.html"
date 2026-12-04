@@ -1,291 +1,2240 @@
+
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>किसान सेवा केंद्र | Yara Authorized Partner</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioSphere 12 | Class 12 Biology PYQ Mock Test Portal (2023–2025)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+          },
+          colors: {
+            aqua: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+            }
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root {
-      --primary: #15803d;
-      --primary-dark: #14532d;
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    /* Custom Frosted Water-Glassmorphism & Ripple Aesthetics */
+    body {
+      background: radial-gradient(circle at 12% 18%, #e0f2fe 0%, #f0f9ff 38%, #ffffff 75%, #e0f2fe 100%);
+      min-height: 100vh;
+    }
+    html.dark body {
+      background: radial-gradient(circle at 15% 20%, #082f49 0%, #0f172a 48%, #020617 100%);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+    .glass-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(186, 230, 253, 0.75);
+      box-shadow: 0 10px 35px -5px rgba(2, 132, 199, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    html.dark .glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: 0 12px 35px -5px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-pill {
+      background: rgba(240, 249, 255, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(125, 211, 252, 0.55);
+    }
+    html.dark .glass-pill {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    /* Animated Ambient Water Drops */
+    @keyframes floatDrop {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-14px) scale(1.03); }
+    }
+    .water-orb {
+      animation: floatDrop 7s ease-in-out infinite;
+    }
+
+    /* Ripple Button Effect */
+    .ripple-btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .ripple-circle {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      animation: rippleAnim 0.55s linear;
+      background-color: rgba(56, 189, 248, 0.35);
+      pointer-events: none;
+    }
+    @keyframes rippleAnim {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(14, 165, 233, 0.35);
+      border-radius: 9999px;
+    }
+  
+    /* Color refresh: vibrant indigo, violet and teal accents */
+    :root {
+      --accent: #6d28d9;
+      --accent-light: #8b5cf6;
+      --accent-deep: #4c1d95;
+      --accent-glow: rgba(124, 58, 237, 0.22);
     }
 
     body {
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      background:
+        radial-gradient(circle at 10% 12%, rgba(196, 181, 253, .55), transparent 32%),
+        radial-gradient(circle at 88% 20%, rgba(103, 232, 249, .38), transparent 30%),
+        linear-gradient(135deg, #f5f3ff 0%, #eff6ff 48%, #ecfeff 100%);
     }
 
-    /* Header with Logo and Name */
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 1rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 100;
+    html.dark body {
+      background:
+        radial-gradient(circle at 12% 15%, rgba(91, 33, 182, .28), transparent 34%),
+        radial-gradient(circle at 88% 22%, rgba(8, 145, 178, .18), transparent 30%),
+        linear-gradient(135deg, #100b24 0%, #111827 55%, #082f49 100%);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      text-decoration: none;
+    .glass-card {
+      border-color: rgba(167, 139, 250, .45);
+      box-shadow: 0 12px 36px -8px rgba(91, 33, 182, .14),
+                  inset 0 1px 0 rgba(255, 255, 255, .88);
     }
 
-    .logo-badge {
-      width: 50px;
-      height: 50px;
-      background: var(--primary);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      font-weight: 800;
-      font-size: 24px;
+    html.dark .glass-card {
+      border-color: rgba(139, 92, 246, .28);
+      box-shadow: 0 14px 38px -8px rgba(0, 0, 0, .48),
+                  inset 0 1px 0 rgba(255, 255, 255, .07);
     }
 
-    .brand-text h1 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--primary-dark);
+    .glass-pill { border-color: rgba(139, 92, 246, .32); }
+    html.dark .glass-pill { border-color: rgba(103, 232, 249, .22); }
+    .water-orb { filter: hue-rotate(35deg) saturate(1.15); }
+    .ripple-circle { background-color: rgba(139, 92, 246, .32); }
+
+    button:focus-visible, select:focus-visible {
+      outline: 3px solid rgba(139, 92, 246, .55);
+      outline-offset: 3px;
     }
 
-    .brand-text p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #8b5cf6, #06b6d4);
     }
 
-    .contact-nav a {
-      background: #25d366;
-      color: white;
-      text-decoration: none;
-      padding: 0.6rem 1.2rem;
-      border-radius: 9999px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: background 0.2s;
-    }
+    ::selection { background: #ddd6fe; color: #4c1d95; }
 
-    .contact-nav a:hover {
-      background: #128c7e;
-    }
-
-    /* Hero Section */
-    .hero {
-      text-align: center;
-      padding: 3rem 1.5rem;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .hero h2 {
-      font-size: 2.2rem;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 0.5rem;
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      font-size: 1.1rem;
-    }
-
-    /* Product Grid */
-    .catalog {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 1rem 1.5rem 4rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-    }
-
-    .product-image {
-      width: 100%;
-      height: 250px;
-      object-fit: contain;
-      background: #f1f5f9;
-      padding: 1rem;
-    }
-
-    .card-body {
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-
-    .tag {
-      font-size: 0.75rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      margin-bottom: 0.5rem;
-    }
-
-    .tag-npk { color: #15803d; }
-    .tag-fert { color: #2563eb; }
-    .tag-micro { color: #d97706; }
-    .tag-foliar { color: #0284c7; }
-
-    .card-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-    }
-
-    .card-desc {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-      margin-bottom: 1.5rem;
-      flex-grow: 1;
-    }
-
-    .card-footer {
-      border-top: 1px solid var(--border);
-      padding-top: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: auto;
-    }
-
-    .price-value {
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-    }
-
-    .btn-buy {
-      background: var(--primary);
-      color: white;
-      text-decoration: none;
-      padding: 0.6rem 1.2rem;
-      border-radius: 8px;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-    }
-
-    .btn-buy:hover {
-      background: var(--primary-dark);
-    }
   </style>
 </head>
-<body>
+<body class="text-slate-800 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-sky-200 selection:text-sky-900">
 
-  <!-- Header Section with Logo and Name -->
-  <header>
-    <a href="#" class="brand">
-      <div class="logo-badge">क</div>
-      <div class="brand-text">
-        <h1>किसान सेवा केंद्र</h1>
-        <p>Yara Authorized Dealer</p>
+  <!-- Ambient Background Water Droplets -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+    <div class="water-orb absolute -top-20 -left-20 w-80 h-80 rounded-full bg-sky-300/25 dark:bg-sky-500/10 blur-3xl"></div>
+    <div class="water-orb absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-blue-300/20 dark:bg-cyan-500/10 blur-3xl" style="animation-delay: 2s;"></div>
+    <div class="water-orb absolute -bottom-24 left-1/4 w-80 h-80 rounded-full bg-cyan-200/30 dark:bg-blue-600/10 blur-3xl" style="animation-delay: 4s;"></div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 glass-card border-b border-sky-200/60 dark:border-sky-800/40 rounded-none">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="goHome()">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center text-white shadow-md shadow-sky-500/25">
+          <!-- Water drop + DNA SVG icon -->
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12.5c1.5-1.5 3.5-1.5 5 0M9.5 15.5c1.5-1.5 3.5-1.5 5 0" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-sky-700 to-blue-600 dark:from-sky-300 dark:to-cyan-300 bg-clip-text text-transparent">
+            BioSphere 12 PYQ
+          </h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Class 12 Biology • 2023–2025 Papers</p>
+        </div>
       </div>
-    </a>
-    <div class="contact-nav">
-      <a href="https://wa.me/917004652273" target="_blank">ऑर्डर करें</a>
+
+      <!-- Controls: Bilingual Switcher, Sound Toggle, Theme Toggle, JSON Modal -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <!-- Language Switcher -->
+        <div class="glass-pill rounded-xl p-1 flex items-center text-xs font-semibold">
+          <button onclick="setLanguage('both')" id="lang-both" class="px-2 py-1 rounded-lg transition bg-sky-500 text-white shadow-sm">EN+हिं</button>
+          <button onclick="setLanguage('en')" id="lang-en" class="px-2 py-1 rounded-lg transition text-slate-600 dark:text-slate-300 hover:text-sky-600">EN</button>
+          <button onclick="setLanguage('hi')" id="lang-hi" class="px-2 py-1 rounded-lg transition text-slate-600 dark:text-slate-300 hover:text-sky-600">हिन्दी</button>
+        </div>
+
+        <!-- Import / Add JSON Button -->
+        <button onclick="openJsonModal()" title="Import / Add Questions JSON" class="glass-pill p-2 rounded-xl text-sky-700 dark:text-sky-300 hover:bg-sky-100/80 dark:hover:bg-slate-800 transition">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button onclick="toggleSound()" id="sound-btn" title="Toggle Water Tap Audio" class="glass-pill p-2 rounded-xl text-sky-700 dark:text-sky-300 hover:bg-sky-100/80 dark:hover:bg-slate-800 transition">
+          <svg id="sound-icon-on" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+          <svg id="sound-icon-off" class="w-4 h-4 sm:w-5 sm:h-5 hidden text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>
+        </button>
+
+        <!-- Dark/Light Theme Toggle -->
+        <button onclick="toggleTheme()" title="Toggle Light/Dark Theme" class="glass-pill p-2 rounded-xl text-sky-700 dark:text-sky-300 hover:bg-sky-100/80 dark:hover:bg-slate-800 transition">
+          <svg id="theme-sun" class="w-4 h-4 sm:w-5 sm:h-5 hidden dark:block text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="theme-moon" class="w-4 h-4 sm:w-5 sm:h-5 block dark:hidden text-sky-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <h2>Yara Crop Nutrition Products</h2>
-    <p>बेहतर पैदावार के लिए भरोसेमंद खाद और उर्वरक</p>
-  </section>
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8">
 
-  <!-- Product Catalog -->
-  <main class="catalog">
+    <!-- ==================== VIEW 1: LANDING / DASHBOARD ==================== -->
+    <section id="view-home" class="space-y-8">
+      <!-- Hero Banner -->
+      <div class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+        <div class="max-w-3xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100/90 dark:bg-sky-900/50 border border-sky-300/60 dark:border-sky-700/50 text-sky-700 dark:text-sky-300 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-sky-500 animate-ping"></span>
+            Official PYQ Archive • Bilingual (English & हिन्दी)
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+            Master Class 12 Biology <span class="text-sky-600 dark:text-sky-400">Board PYQs</span> with Real OMR Simulation
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            Practice authentic previous year papers (<strong>2025, 2024 & 2023</strong>) with instant bilingual explanations, timed <strong>"Any 35 of 70 MCQs"</strong> exam rules, and complete <strong>Section B Subjective (2 & 5 Marks)</strong> model answers.
+          </p>
 
-    <!-- Card 1 -->
-    <article class="card">
-      <img src="yara_complex.jpg" alt="YaraMila Complex" class="product-image">
-      <div class="card-body">
-        <span class="tag tag-npk">NPK FERTILIZER</span>
-        <h3 class="card-title">YaraMila Complex</h3>
-        <p class="card-desc">संतुलित NPK (12-11-18) जो शुरुआती बढ़त और फसल के विकास में मदद करता है।</p>
-        <div class="card-footer">
-          <span class="price-value">₹2,450</span>
-          <button class="btn-buy" onclick="window.open('https://wa.me/917004652273?text=मुझे%20YaraMila%20Complex%20चाहिए')">Order Now</button>
+          <!-- Mode & Rule Configuration Bar -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <!-- Study vs Exam Mode -->
+            <div class="glass-pill rounded-2xl p-3">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 mb-1.5">1. Select Test Mode</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="selectMode('practice')" id="mode-btn-practice" class="ripple-btn py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-sky-600 text-white shadow transition">
+                  Practice Mode
+                </button>
+                <button onclick="selectMode('exam')" id="mode-btn-exam" class="ripple-btn py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-white/70 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:bg-sky-50 transition">
+                  Exam Mode (Timed)
+                </button>
+              </div>
+              <p id="mode-desc" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">
+                Instant answer reveal + English/Hindi explanations after each click.
+              </p>
+            </div>
+
+            <!-- Attempt Rule Cap -->
+            <div class="glass-pill rounded-2xl p-3">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 mb-1.5">2. MCQ Attempt Limit Rule</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="selectLimit(35)" id="limit-btn-35" class="ripple-btn py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-sky-600 text-white shadow transition">
+                  Board Rule (Any 35)
+                </button>
+                <button onclick="selectLimit(0)" id="limit-btn-all" class="ripple-btn py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-white/70 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:bg-sky-50 transition">
+                  Attempt All MCQs
+                </button>
+              </div>
+              <p id="limit-desc" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">
+                Auto-locks at 35 answered questions (1 mark each = 35 Marks max).
+              </p>
+            </div>
+          </div>
         </div>
       </div>
-    </article>
 
-    <!-- Card 2 -->
-    <article class="card">
-      <img src="yara_calcinit.jpg" alt="YaraTera Calcinit" class="product-image">
-      <div class="card-body">
-        <span class="tag tag-fert">FERTIGATION</span>
-        <h3 class="card-title">YaraTera Calcinit</h3>
-        <p class="card-desc">कैल्शियम नाइट्रेट जो फलों की गुणवत्ता बढ़ाता है और उन्हें फटने से रोकता है।</p>
-        <div class="card-footer">
-          <span class="price-value">₹1,950</span>
-          <button class="btn-buy" onclick="window.open('https://wa.me/917004652273?text=मुझे%20YaraTera%20Calcinit%20चाहिए')">Order Now</button>
+      <!-- Paper Selection Cards -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-800 dark:text-white flex items-center gap-2">
+            <span class="w-2.5 h-6 rounded-full bg-sky-500 inline-block"></span>
+            Choose Question Paper (Section A — MCQs)
+          </h3>
+          <button onclick="openSubjectiveHub()" class="ripple-btn px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-xs sm:text-sm font-semibold shadow-md shadow-sky-500/20 hover:opacity-95 transition">
+            Section B Subjective Bank →
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="paper-cards-grid">
+          <!-- Cards populated dynamically via JS -->
         </div>
       </div>
-    </article>
 
-    <!-- Card 3 -->
-    <article class="card">
-      <img src="yara_bortrac.jpg" alt="YaraVita Bortrac" class="product-image">
-      <div class="card-body">
-        <span class="tag tag-micro">MICRONUTRIENT</span>
-        <h3 class="card-title">YaraVita Bortrac</h3>
-        <p class="card-desc">लिक्विड बोरॉन जो परागण और फूलों की सेटिंग को बेहतर बनाने में सहायक है।</p>
-        <div class="card-footer">
-          <span class="price-value">₹680</span>
-          <button class="btn-buy" onclick="window.open('https://wa.me/917004652273?text=मुझे%20YaraVita%20Bortrac%20चाहिए')">Order Now</button>
+      <!-- Recent Attempt History -->
+      <div class="glass-card rounded-3xl p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base sm:text-lg font-bold text-slate-800 dark:text-white">Recent Mock Test History</h3>
+          <button onclick="clearHistory()" class="text-xs text-rose-500 hover:underline font-medium">Clear History</button>
+        </div>
+        <div id="history-container" class="text-sm text-slate-500 dark:text-slate-400">
+          No tests completed yet. Select a paper above to begin!
         </div>
       </div>
-    </article>
+    </section>
 
-    <!-- Card 4 -->
-    <article class="card">
-      <img src="yara_zintrac.jpg" alt="YaraVita Zintrac" class="product-image">
-      <div class="card-body">
-        <span class="tag tag-foliar">FOLIAR SUSPENSION</span>
-        <h3 class="card-title">YaraVita Zintrac</h3>
-        <p class="card-desc">प्रीमियम जिंक सस्पेंशन जो क्लोरोफिल के निर्माण और शुरुआती विकास में मददगार है।</p>
-        <div class="card-footer">
-          <span class="price-value">₹720</span>
-          <button class="btn-buy" onclick="window.open('https://wa.me/917004652273?text=मुझे%20YaraVita%20Zintrac%20चाहिए')">Order Now</button>
+    <!-- ==================== VIEW 2: ACTIVE TEST INTERFACE ==================== -->
+    <section id="view-test" class="hidden space-y-5">
+      <!-- Top Test Status Bar -->
+      <div class="glass-card rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button onclick="confirmExitTest()" class="p-2 rounded-xl glass-pill text-slate-600 dark:text-slate-300 hover:text-rose-600 transition" title="Exit Test">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+          </button>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="active-paper-badge" class="px-2.5 py-0.5 rounded-lg bg-sky-100 dark:bg-sky-900/60 text-sky-700 dark:text-sky-300 text-xs font-bold">PW/PYQ2025</span>
+              <span id="active-mode-badge" class="px-2.5 py-0.5 rounded-lg bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">Practice Mode</span>
+            </div>
+            <h2 id="active-paper-title" class="text-sm sm:text-base font-bold text-slate-800 dark:text-white mt-0.5">Biology Class 12 — 2025 Paper</h2>
+          </div>
+        </div>
+
+        <!-- Timer & Attempt Counter -->
+        <div class="flex items-center gap-2.5 sm:gap-4 ml-auto">
+          <div class="glass-pill px-3 py-1.5 rounded-xl text-center">
+            <div class="text-[10px] uppercase font-bold text-slate-400">Attempted</div>
+            <div id="attempt-counter" class="text-sm sm:text-base font-extrabold text-sky-600 dark:text-sky-400">0 / 35</div>
+          </div>
+          <div class="glass-pill px-3 py-1.5 rounded-xl text-center">
+            <div class="text-[10px] uppercase font-bold text-slate-400">Time Left</div>
+            <div id="timer-display" class="text-sm sm:text-base font-extrabold font-mono text-slate-800 dark:text-white">45:00</div>
+          </div>
+          <button onclick="submitTestPrompt()" class="ripple-btn px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-xs sm:text-sm font-bold shadow-md shadow-emerald-500/20 hover:opacity-95 transition">
+            Submit Test
+          </button>
         </div>
       </div>
-    </article>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2 rounded-full bg-sky-100 dark:bg-slate-800 overflow-hidden">
+        <div id="test-progress-bar" class="h-full bg-gradient-to-r from-sky-400 to-blue-600 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Main Grid: Question Area (Left) + OMR Palette (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Question Card -->
+        <div class="lg:col-span-8 glass-card rounded-3xl p-5 sm:p-7 space-y-5">
+          <!-- Question Meta -->
+          <div class="flex items-center justify-between gap-2 border-b border-sky-100 dark:border-slate-800 pb-3">
+            <span id="q-number-label" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+              Question 1 of 70
+            </span>
+            <div class="flex items-center gap-2">
+              <span id="q-year-tag" class="text-xs px-2.5 py-0.5 rounded-full glass-pill font-semibold text-slate-600 dark:text-slate-300">2025</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 font-semibold">+1 Mark</span>
+            </div>
+          </div>
+
+          <!-- Question Text (Bilingual) -->
+          <div class="space-y-2">
+            <p id="q-text-en" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug"></p>
+            <p id="q-text-hi" class="text-sm sm:text-base font-medium text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+          </div>
+
+          <!-- Options List -->
+          <div id="options-container" class="space-y-3 pt-1">
+            <!-- Options injected dynamically -->
+          </div>
+
+          <!-- Instant Explanation Box (Shown in Practice Mode after answering) -->
+          <div id="practice-explanation-box" class="hidden rounded-2xl bg-sky-50/90 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 p-4 space-y-2 transition-all">
+            <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Detailed Solution & Explanation
+            </div>
+            <p id="exp-text-en" class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+            <p id="exp-text-hi" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-sky-200/60 dark:border-sky-800/60 pt-2"></p>
+          </div>
+
+          <!-- Action & Navigation Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-sky-100 dark:border-slate-800">
+            <div class="flex items-center gap-2">
+              <button onclick="clearCurrentResponse()" class="ripple-btn px-3.5 py-2 rounded-xl glass-pill text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-rose-600 transition">
+                Clear
+              </button>
+              <button onclick="toggleMarkReview()" id="mark-review-btn" class="ripple-btn px-3.5 py-2 rounded-xl glass-pill text-xs sm:text-sm font-semibold text-amber-700 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-900/30 transition">
+                Mark for Review
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2 ml-auto">
+              <button onclick="prevQuestion()" id="prev-btn" class="ripple-btn px-4 py-2 rounded-xl glass-pill text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 disabled:opacity-40 transition">
+                ← Previous
+              </button>
+              <button onclick="nextQuestion()" id="next-btn" class="ripple-btn px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+                Next →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- OMR Question Palette -->
+        <div class="lg:col-span-4 glass-card rounded-3xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-800 dark:text-white">OMR Question Palette</h3>
+            <span id="palette-summary" class="text-xs text-slate-500 dark:text-slate-400">70 MCQs</span>
+          </div>
+
+          <!-- Legend -->
+          <div class="grid grid-cols-2 gap-2 text-[11px] font-medium text-slate-600 dark:text-slate-300 bg-white/50 dark:bg-slate-900/40 p-2.5 rounded-2xl">
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> Answered</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span> Marked Review</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-sky-500 ring-2 ring-sky-300 inline-block"></span> Current</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-slate-200 dark:bg-slate-700 inline-block"></span> Unvisited</div>
+          </div>
+
+          <!-- Grid of Numbers -->
+          <div id="omr-grid" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-2 max-h-72 overflow-y-auto pr-1">
+            <!-- Buttons injected dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: RESULTS & REVIEW ==================== -->
+    <section id="view-results" class="hidden space-y-6">
+      <!-- Score Summary Banner -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="space-y-2 text-center md:text-left">
+            <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold uppercase tracking-wider">
+              Test Completed
+            </span>
+            <h2 id="result-paper-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+              Scorecard & Performance Analysis
+            </h2>
+            <p id="result-subtitle" class="text-sm text-slate-500 dark:text-slate-400">
+              Evaluated up to maximum allowed attempts as per board guidelines.
+            </p>
+          </div>
+
+          <!-- Score Circle -->
+          <div class="flex items-center gap-4">
+            <div class="w-28 h-28 rounded-full bg-gradient-to-br from-sky-400 to-blue-600 p-1 shadow-lg shadow-sky-500/25">
+              <div class="w-full h-full rounded-full bg-white dark:bg-slate-900 flex flex-col items-center justify-center">
+                <span id="score-obtained" class="text-2xl font-extrabold text-sky-600 dark:text-sky-400">0</span>
+                <span id="score-total" class="text-xs font-semibold text-slate-400">/ 35 Marks</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats Breakdown -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-sky-100 dark:border-slate-800">
+          <div class="glass-pill rounded-2xl p-3.5 text-center">
+            <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Correct</div>
+            <div id="stat-correct" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">0</div>
+          </div>
+          <div class="glass-pill rounded-2xl p-3.5 text-center">
+            <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Incorrect</div>
+            <div id="stat-wrong" class="text-xl font-extrabold text-rose-600 dark:text-rose-400 mt-0.5">0</div>
+          </div>
+          <div class="glass-pill rounded-2xl p-3.5 text-center">
+            <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Unattempted</div>
+            <div id="stat-skipped" class="text-xl font-extrabold text-slate-600 dark:text-slate-300 mt-0.5">0</div>
+          </div>
+          <div class="glass-pill rounded-2xl p-3.5 text-center">
+            <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Accuracy</div>
+            <div id="stat-accuracy" class="text-xl font-extrabold text-sky-600 dark:text-sky-400 mt-0.5">0%</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 mt-6">
+          <button onclick="goHome()" class="ripple-btn px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold shadow transition">
+            Back to All Papers
+          </button>
+          <button onclick="retakeCurrentPaper()" class="ripple-btn px-5 py-2.5 rounded-xl glass-pill text-sm font-semibold text-sky-700 dark:text-sky-300 hover:bg-sky-50 transition">
+            Retake Test
+          </button>
+        </div>
+      </div>
+
+      <!-- Detailed Answer Review Filter & Cards -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-lg font-bold text-slate-800 dark:text-white">Detailed Question-by-Question Review</h3>
+          <div class="glass-pill rounded-xl p-1 flex items-center text-xs font-semibold">
+            <button onclick="filterReview('all')" id="rev-filter-all" class="px-3 py-1.5 rounded-lg bg-sky-500 text-white">All</button>
+            <button onclick="filterReview('correct')" id="rev-filter-correct" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300">Correct</button>
+            <button onclick="filterReview('wrong')" id="rev-filter-wrong" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300">Incorrect</button>
+            <button onclick="filterReview('skipped')" id="rev-filter-skipped" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300">Skipped</button>
+          </div>
+        </div>
+
+        <div id="review-list-container" class="space-y-4">
+          <!-- Review cards injected dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: SECTION B SUBJECTIVE BANK ==================== -->
+    <section id="view-subjective" class="hidden space-y-6">
+      <div class="glass-card rounded-3xl p-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <button onclick="goHome()" class="text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline mb-1 inline-block">← Back to MCQ Papers</button>
+          <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Section B — Subjective Study Bank (2023–2025)</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Short Answer (2 Marks) & Long Answer (5 Marks) questions with bilingual model answers.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <select id="subj-year-filter" onchange="renderSubjectiveList()" class="glass-pill px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 outline-none">
+            <option value="all">All Years (2023–2025)</option>
+            <option value="2025">2025 Paper</option>
+            <option value="2024">2024 Paper</option>
+            <option value="2023">2023 Paper</option>
+          </select>
+          <select id="subj-marks-filter" onchange="renderSubjectiveList()" class="glass-pill px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 outline-none">
+            <option value="all">All Marks (2M & 5M)</option>
+            <option value="2">Short Answer (2 Marks)</option>
+            <option value="5">Long Answer (5 Marks)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="subjective-list-container" class="space-y-4">
+        <!-- Subjective cards injected dynamically -->
+      </div>
+    </section>
 
   </main>
+
+  <!-- Custom Modal (For Confirmations, Alerts, and JSON Import) -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+      <h3 id="modal-title" class="text-lg font-extrabold text-slate-900 dark:text-white">Notice</h3>
+      <div id="modal-body" class="text-sm text-slate-600 dark:text-slate-300 space-y-3"></div>
+      <div id="modal-actions" class="flex items-center justify-end gap-2 pt-2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC & QUESTION BANK ==================== -->
+  <script>
+    /* =========================================================================
+       1. WEB AUDIO API — SOFT WATER DROPLET / CHIME SOUND SYNTHESIZER
+       ========================================================================= */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playWaterTap(freq = 640, type = 'sine') {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+
+        const now = audioCtx.currentTime;
+        // Subtle water-drop upward pitch bend
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.45, now + 0.09);
+
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.13);
+      } catch (e) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon-on').classList.toggle('hidden', !soundEnabled);
+      document.getElementById('sound-icon-off').classList.toggle('hidden', soundEnabled);
+      if (soundEnabled) playWaterTap(720);
+    }
+
+    // Ripple visual effect on click
+    document.addEventListener('click', function (e) {
+      const btn = e.target.closest('.ripple-btn');
+      if (!btn) return;
+      playWaterTap(580);
+      const circle = document.createElement('span');
+      const diameter = Math.max(btn.clientWidth, btn.clientHeight);
+      const radius = diameter / 2;
+      const rect = btn.getBoundingClientRect();
+      circle.style.width = circle.style.height = `${diameter}px`;
+      circle.style.left = `${e.clientX - rect.left - radius}px`;
+      circle.style.top = `${e.clientY - rect.top - radius}px`;
+      circle.classList.add('ripple-circle');
+      const oldRipple = btn.querySelector('.ripple-circle');
+      if (oldRipple) oldRipple.remove();
+      btn.appendChild(circle);
+    });
+
+    /* =========================================================================
+       2. THEME & LANGUAGE PREFERENCES
+       ========================================================================= */
+    let currentLang = 'both'; // 'both' | 'en' | 'hi'
+
+    function toggleTheme() {
+      playWaterTap(660);
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('biosphere_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    }
+
+    if (localStorage.getItem('biosphere_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+
+    function setLanguage(lang) {
+      playWaterTap(620);
+      currentLang = lang;
+      ['both', 'en', 'hi'].forEach(l => {
+        const el = document.getElementById(`lang-${l}`);
+        if (l === lang) {
+          el.className = 'px-2 py-1 rounded-lg transition bg-sky-500 text-white shadow-sm';
+        } else {
+          el.className = 'px-2 py-1 rounded-lg transition text-slate-600 dark:text-slate-300 hover:text-sky-600';
+        }
+      });
+      // Re-render current active view if needed
+      if (!document.getElementById('view-test').classList.contains('hidden')) {
+        renderQuestion();
+      } else if (!document.getElementById('view-results').classList.contains('hidden')) {
+        renderReviewList();
+      } else if (!document.getElementById('view-subjective').classList.contains('hidden')) {
+        renderSubjectiveList();
+      }
+    }
+
+    /* =========================================================================
+       3. QUESTION BANK (EXTRACTED FROM 2025, 2024 & 2023 BIOLOGY PDFS)
+       ========================================================================= */
+    const MCQ_BANK = [
+      // ==================== 2025 PAPER (PW/PYQ2025) ====================
+      {
+        id: "2025-1", year: "2025",
+        qEn: "By which of the following is sugarcane sown?",
+        qHi: "निम्नलिखित में से किसके द्वारा ईख/गन्ने की बुआई की जाती है?",
+        optsEn: ["Tubers", "Cutting of stems", "Bulbs", "Seeds"],
+        optsHi: ["कन्दों द्वारा", "तने के टुकड़ों द्वारा", "प्रकन्दों द्वारा", "बीज द्वारा"],
+        ans: 1,
+        expEn: "Sugarcane is vegetatively propagated through stem cuttings (setts) containing nodes with buds.",
+        expHi: "गन्ने की बुआई तने के टुकड़ों (stem cuttings) द्वारा कायिक प्रवर्धन से की जाती है।"
+      },
+      {
+        id: "2025-2", year: "2025",
+        qEn: "Which of the following is affected by SO₂ pollution?",
+        qHi: "निम्नलिखित में से कौन SO₂ के प्रदूषण से प्रभावित होता है?",
+        optsEn: ["Nucleus", "Mitochondria", "Chloroplast", "Golgi bodies"],
+        optsHi: ["केन्द्रक", "माइटोकान्ड्रिया", "हरित लवक", "गॉल्जी काय"],
+        ans: 2,
+        expEn: "SO₂ enters leaves via stomata and forms sulphurous acid, damaging chloroplasts and causing chlorosis (yellowing of leaves).",
+        expHi: "SO₂ पत्तियों के रंध्रों से प्रवेश कर सल्फ्यूरस अम्ल बनाता है जो हरित लवक (Chloroplast) को क्षति पहुँचाता है।"
+      },
+      {
+        id: "2025-3", year: "2025",
+        qEn: "Which of the following is the period between birth and death?",
+        qHi: "निम्नलिखित में से कौन जन्म से लेकर मृत्यु के बीच की अवधि है?",
+        optsEn: ["Life cycle", "Life span", "Birth rate", "Propagation"],
+        optsHi: ["जीवन चक्र", "जीवन काल", "जन्म दर", "प्रवर्द्धन"],
+        ans: 1,
+        expEn: "The period from birth to the natural death of an organism represents its life span.",
+        expHi: "किसी जीव के जन्म से लेकर उसकी प्राकृतिक मृत्यु तक की अवधि को जीवन काल (Life span) कहते हैं।"
+      },
+      {
+        id: "2025-4", year: "2025",
+        qEn: "Sertoli cells are controlled by which of the following hormones?",
+        qHi: "निम्नलिखित में से किस हार्मोन के द्वारा सर्टोली कोशिकाओं का नियंत्रण होता है?",
+        optsEn: ["LH", "FSH", "Prolactin", "GH"],
+        optsHi: ["LH", "FSH", "प्रोलैक्टिन", "GH"],
+        ans: 1,
+        expEn: "Follicle Stimulating Hormone (FSH) acts on Sertoli cells and stimulates secretion of factors aiding spermiogenesis.",
+        expHi: "सर्टोली कोशिकाएँ शुक्राणुओं के विकास के दौरान पोषण प्रदान करती हैं और इनकी क्रियाएँ FSH द्वारा नियंत्रित होती हैं।"
+      },
+      {
+        id: "2025-5", year: "2025",
+        qEn: "Which of the following cannot pass through placenta?",
+        qHi: "निम्नलिखित में से कौन अपरा से होकर नहीं गुजर सकता है?",
+        optsEn: ["Alcohol", "Fatty acids", "Iron", "Maternal antibodies"],
+        optsHi: ["एल्कोहल", "वसा अम्ल", "लौह", "मातृ प्रतिरक्षी"],
+        ans: 3,
+        expEn: "Most maternal antibodies (such as large IgM molecules) cannot cross the placental barrier, whereas alcohol, fatty acids, and iron can pass through.",
+        expHi: "अधिकांश मातृ एंटीबॉडीज (जैसे IgM) अपरा (Placenta) से होकर नहीं गुजर पाती हैं।"
+      },
+      {
+        id: "2025-6", year: "2025",
+        qEn: "Which of the following is an important factor in the formation of new species?",
+        qHi: "निम्नलिखित में से कौन नई प्रजातियों के निर्माण का महत्वपूर्ण कारक है?",
+        optsEn: ["Isolation", "Mutation", "Variation", "Competition"],
+        optsHi: ["विलगन", "उत्परिवर्तन", "विविधता", "प्रतियोगिता"],
+        ans: 0,
+        expEn: "Reproductive/geographical isolation prevents gene flow between populations, leading to speciation.",
+        expHi: "पृथक्करण/विलगन (Isolation) नई प्रजातियों के निर्माण (Speciation) का सबसे महत्वपूर्ण कारक है।"
+      },
+      {
+        id: "2025-7", year: "2025",
+        qEn: "The opening of which of the following is known as blastopore?",
+        qHi: "निम्नलिखित में से किसके विवर को कोरक रन्ध्र (ब्लास्टोपोर) के नाम से जानते हैं?",
+        optsEn: ["Gastrula", "Morula", "Blastula", "Neural"],
+        optsHi: ["कन्दुक (Gastrula)", "तूतक (Morula)", "कोरक (Blastula)", "तंत्रिका"],
+        ans: 0,
+        expEn: "During gastrulation, the archenteron opens to the exterior via an aperture called the blastopore.",
+        expHi: "गैस्टुलेशन प्रक्रिया के दौरान बनने वाले छिद्र को ब्लास्टोपोर (Blastopore) कहते हैं।"
+      },
+      {
+        id: "2025-8", year: "2025",
+        qEn: "Which of the following is a correct pair in DNA base pairing?",
+        qHi: "निम्नलिखित में से कौन सही जोड़ा है?",
+        optsEn: ["G ≡ T", "C = G", "G ≡ C", "A ≡ T"],
+        optsHi: ["G ≡ T", "C = G", "G ≡ C", "A ≡ T"],
+        ans: 2,
+        expEn: "In DNA, Guanine pairs with Cytosine via three hydrogen bonds (G ≡ C), while Adenine pairs with Thymine via two hydrogen bonds (A = T).",
+        expHi: "डीएनए में ग्वानिन और साइटोसिन तीन हाइड्रोजन बंधों (G ≡ C) द्वारा जुड़े होते हैं।"
+      },
+      {
+        id: "2025-9", year: "2025",
+        qEn: "Which of the following is a soluble RNA?",
+        qHi: "निम्न में से कौन घुलनशील RNA है?",
+        optsEn: ["m-RNA", "r-RNA", "c-RNA", "t-RNA"],
+        optsHi: ["m-RNA", "r-RNA", "c-RNA", "t-RNA"],
+        ans: 3,
+        expEn: "Transfer RNA (t-RNA) is also known as soluble RNA (s-RNA) because it remains dissolved in the cytoplasm.",
+        expHi: "t-RNA को ही घुलनशील RNA (Soluble RNA) कहते हैं क्योंकि यह कोशिकाद्रव्य में घुला रहता है।"
+      },
+      {
+        id: "2025-10", year: "2025",
+        qEn: "By which of the following bonds are the complementary bases of DNA strands attached?",
+        qHi: "निम्नलिखित में से किस बन्धन से डीएनए के न्यूक्लियोटाइड/क्षारक बन्धे होते हैं?",
+        optsEn: ["Hydrogen", "Covalent", "Electrovalent", "All of these"],
+        optsHi: ["हाइड्रोजन", "सहसंयोजक", "विद्युत संयोजी", "इनमें से सभी"],
+        ans: 0,
+        expEn: "Complementary nitrogenous bases of the two DNA strands are held together by Hydrogen bonds (A=T, G≡C).",
+        expHi: "डीएनए की दोनों श्रृंखलाओं के पूरक क्षारक हाइड्रोजन बन्ध (Hydrogen bond) द्वारा जुड़े होते हैं।"
+      },
+      {
+        id: "2025-11", year: "2025",
+        qEn: "Which of the following is an example of analogous organs?",
+        qHi: "निम्नलिखित में से कौन समवृत्ति अंगों के उदाहरण हैं?",
+        optsEn: ["Wings of birds and butterfly", "Tail of dog and cat", "Wing of bat and hand of man", "All of these"],
+        optsHi: ["पक्षी एवं तितली के पंख", "कुत्ते एवं बिल्ली की पूँछ", "चमगादड़ के पंख और मनुष्य के हाथ", "इनमें से सभी"],
+        ans: 0,
+        expEn: "Wings of birds and butterflies have different anatomical origins but perform the same function (flight), making them analogous organs.",
+        expHi: "पक्षी एवं तितली के पंख कार्य में समान लेकिन उत्पत्ति में भिन्न होने के कारण समवृत्ति (Analogous) अंग हैं।"
+      },
+      {
+        id: "2025-12", year: "2025",
+        qEn: "By which of the following is water hyacinth pollinated?",
+        qHi: "निम्नलिखित में से किसके द्वारा जलकुम्भी में परागण होता है?",
+        optsEn: ["Water", "Insect", "Wind", "Both (B) and (C)"],
+        optsHi: ["जल", "कीट", "हवा", "(B) और (C) दोनों"],
+        ans: 3,
+        expEn: "Although water hyacinth is an aquatic plant, its flowers emerge above water and are pollinated by insects or wind.",
+        expHi: "जलकुम्भी जलीय पौधा होने के बावजूद इसके पुष्प जल की सतह से ऊपर होते हैं और इनमें परागण कीट या हवा द्वारा होता है।"
+      },
+      {
+        id: "2025-13", year: "2025",
+        qEn: "In which of the following are male and female flowers found on the same plant?",
+        qHi: "निम्नलिखित में से किसमें नर एवं मादा पुष्प एक ही पौधे पर पाये जाते हैं?",
+        optsEn: ["Cucumber", "Coconut", "Brinjal", "Tomato"],
+        optsHi: ["खीरा", "नारियल", "बैंगन", "टमाटर"],
+        ans: 0,
+        expEn: "Cucumber is a monoecious plant bearing separate unisexual male and female flowers on the same plant.",
+        expHi: "खीरा (Cucumber) एक उभयलिंगाश्रयी (Monoecious) पौधा है जिसमें नर और मादा पुष्प एक ही पौधे पर पाए जाते हैं।"
+      },
+      {
+        id: "2025-15", year: "2025",
+        qEn: "Which of the following is related to pomiculture?",
+        qHi: "पोमीकल्चर निम्नलिखित में से किससे सम्बन्धित है?",
+        optsEn: ["Silk", "Fruit", "Vegetable", "Flower"],
+        optsHi: ["रेशम", "फल", "सब्जी", "फूल"],
+        ans: 1,
+        expEn: "Pomiculture (Pomology) is the branch of horticulture dealing with the cultivation of fruits.",
+        expHi: "पोमीकल्चर (Pomiculture) फलों की खेती के अध्ययन से सम्बन्धित है।"
+      },
+      {
+        id: "2025-17", year: "2025",
+        qEn: "Which of the following is a marine fish?",
+        qHi: "निम्नलिखित में से कौन समुद्री मछली है?",
+        optsEn: ["Catla", "Mangur", "Hilsa", "Singhi"],
+        optsHi: ["कतला", "मांगुर", "हिलसा", "सिंघी"],
+        ans: 2,
+        expEn: "Hilsa is a marine fish (though anadromous for spawning), whereas Catla, Mangur, and Singhi are freshwater fishes.",
+        expHi: "हिलसा (Hilsa) मुख्य रूप से समुद्री मछली है, जबकि कतला, मांगुर और सिंघी मीठे पानी की मछलियाँ हैं।"
+      },
+      {
+        id: "2025-18", year: "2025",
+        qEn: "Which of the following is a source of quinine?",
+        qHi: "निम्नलिखित में से कौन कुनैन का स्रोत है?",
+        optsEn: ["Cannabis", "Cinchona", "Poppy", "Eucalyptus"],
+        optsHi: ["भाँग-गाँजा", "सिनकोना", "पोस्ता", "यूकैलिप्टस"],
+        ans: 1,
+        expEn: "Quinine, used to treat malaria, is an alkaloid extracted from the bark of the Cinchona tree.",
+        expHi: "कुनैन (Quinine) सिनकोना वृक्ष की छाल से प्राप्त होता है और मलेरिया के उपचार में प्रयुक्त होता है।"
+      },
+      {
+        id: "2025-19", year: "2025",
+        qEn: "Where are woody lianas / climbers found?",
+        qHi: "काष्ठीय आरोही लताएँ कहाँ पायी जाती हैं?",
+        optsEn: ["Taiga", "Deciduous forest", "Tropical rain forest", "Shrub (chaparral)"],
+        optsHi: ["टैगा", "पर्णपाती वन", "उष्णकटिबन्धीय वर्षा वन", "झाड़ झंखार (चपराल)"],
+        ans: 2,
+        expEn: "Woody lianas climb tall canopy trees to reach sunlight and are characteristic of Tropical Rain Forests.",
+        expHi: "काष्ठीय आरोही लताएँ (Woody lianas) सूर्य के प्रकाश तक पहुँचने के लिए उष्णकटिबन्धीय वर्षा वनों में पाई जाती हैं।"
+      },
+      {
+        id: "2025-20", year: "2025",
+        qEn: "Which of the following is used to induce mutation in crop plants?",
+        qHi: "निम्नलिखित में से किसका प्रयोग फसली पौधों में उत्परिवर्तन हेतु करते हैं?",
+        optsEn: ["Gamma rays", "Alpha rays", "X-rays", "Sunrays"],
+        optsHi: ["गामा किरण", "अल्फा किरण", "X-किरण", "सूर्य की रश्मियाँ"],
+        ans: 0,
+        expEn: "Gamma rays are widely used ionizing radiations in mutation breeding to produce disease-resistant crop varieties.",
+        expHi: "गामा किरणों का प्रयोग फसली पौधों में उत्परिवर्तन प्रजनन (Mutation breeding) के लिए किया जाता है।"
+      },
+      {
+        id: "2025-21", year: "2025",
+        qEn: "In which of the following does vegetative propagation take place through tuber?",
+        qHi: "निम्नलिखित में से ट्यूबर द्वारा किसमें कायिक प्रवर्द्धन होता है?",
+        optsEn: ["Garlic", "Amorphophallus", "Potato", "Mango"],
+        optsHi: ["लहसुन", "ओल", "आलू", "आम"],
+        ans: 2,
+        expEn: "Potato propagates vegetatively via underground stem tubers bearing axillary buds ('eyes').",
+        expHi: "आलू में भूमिगत तने के कंद (Tuber) पर उपस्थित आँखों द्वारा कायिक प्रवर्धन होता है।"
+      },
+      {
+        id: "2025-22", year: "2025",
+        qEn: "Which of the following terms is used for the population found exclusively in a particular area?",
+        qHi: "निम्नलिखित में से किस पद का प्रयोग किसी निश्चित क्षेत्र में पायी जाने वाली जनसंख्या हेतु किया जाता है?",
+        optsEn: ["Natural", "Endemic", "Alien", "Pandemic"],
+        optsHi: ["प्राकृतिक", "स्थानिक (Endemic)", "विदेशी", "महामारी"],
+        ans: 1,
+        expEn: "Endemic species are native species restricted exclusively to a specific geographical region.",
+        expHi: "स्थानिक (Endemic) प्रजातियाँ वे हैं जो केवल किसी विशेष भौगोलिक क्षेत्र में ही पाई जाती हैं।"
+      },
+      {
+        id: "2025-23", year: "2025",
+        qEn: "Which of the following represents phenotypic ratio of F₂ generation in case of codominance?",
+        qHi: "निम्नलिखित में से कौन सहप्रभाविता (को-डोमिनेन्स) में F₂ संतति के प्रारूपिक अनुपात को दर्शाता है?",
+        optsEn: ["3:1", "1:3", "1:2:1", "1:1"],
+        optsHi: ["3:1", "1:3", "1:2:1", "1:1"],
+        ans: 2,
+        expEn: "In codominance (and incomplete dominance), both phenotypic and genotypic F₂ ratios are 1 : 2 : 1.",
+        expHi: "सहप्रभाविता में F₂ पीढ़ी का फीनोटाइपिक और जीनोटाइपिक दोनों अनुपात 1 : 2 : 1 होता है।"
+      },
+      {
+        id: "2025-24", year: "2025",
+        qEn: "Which of the following is related to the formation of RNA by DNA?",
+        qHi: "निम्नलिखित में से कौन डीएनए द्वारा आरएनए के निर्माण से सम्बन्धित है?",
+        optsEn: ["Translation", "Transcription", "Replication", "Transduction"],
+        optsHi: ["ट्रान्सलेशन", "ट्रान्सक्रिप्शन", "रेप्लीकेशन", "ट्रान्सडक्शन"],
+        ans: 1,
+        expEn: "The process of copying genetic information from one strand of DNA into RNA is termed Transcription.",
+        expHi: "डीएनए से आरएनए के निर्माण की प्रक्रिया को अनुलेखन या ट्रान्सक्रिप्शन (Transcription) कहते हैं।"
+      },
+      {
+        id: "2025-27", year: "2025",
+        qEn: "Which of the following elements is present in the centre of porphyrin ring of chlorophyll?",
+        qHi: "निम्न में से कौन-सा तत्व क्लोरोफिल के पॉरफिरिन वलय के मध्य में होता है?",
+        optsEn: ["Iron", "Manganese", "Copper", "Magnesium"],
+        optsHi: ["लोहा", "मैंगनीज", "ताँबा", "मैगनेशियम"],
+        ans: 3,
+        expEn: "A Magnesium (Mg²⁺) ion is coordinated at the center of the porphyrin head of a chlorophyll molecule.",
+        expHi: "क्लोरोफिल के पॉरफिरिन वलय के केंद्र में मैग्नीशियम (Mg²⁺) तत्व स्थित होता है।"
+      },
+      {
+        id: "2025-28", year: "2025",
+        qEn: "In which of the following plants is phosphoenol pyruvate (PEP) the primary receptor of CO₂?",
+        qHi: "निम्नलिखित में से किस पौधे में फॉस्फोइनॉल पाइरूवेट CO₂ का संग्राहक है?",
+        optsEn: ["C-3", "C-4", "C-6", "All of these"],
+        optsHi: ["C-3", "C-4", "C-6", "इनमें से सभी"],
+        ans: 1,
+        expEn: "In C₄ plants (like maize, sorghum), Phosphoenol pyruvate (PEP) in mesophyll cells acts as the primary CO₂ acceptor.",
+        expHi: "C₄ पौधों की मीसोफिल कोशिकाओं में फॉस्फोइनॉल पाइरूवेट (PEP) प्राथमिक CO₂ ग्राही होता है।"
+      },
+      {
+        id: "2025-29", year: "2025",
+        qEn: "What is the ploidy/nature of endosperm in gymnosperms?",
+        qHi: "नग्नबीजीयों में एण्डोस्पर्म की प्रकृति क्या होती है?",
+        optsEn: ["Haploid", "Diploid", "Triploid", "None of these"],
+        optsHi: ["अगुणित", "द्विगुणित", "त्रिगुणित", "इनमें से कोई नहीं"],
+        ans: 0,
+        expEn: "In gymnosperms, the endosperm develops from the female gametophyte before fertilization, so it is Haploid (n).",
+        expHi: "नग्नबीजीयों (Gymnosperms) में भ्रूणपोष निषेचन से पूर्व बनता है, अतः यह अगुणित (Haploid) होता है।"
+      },
+      {
+        id: "2025-30", year: "2025",
+        qEn: "Which of the following is a stress hormone in plants?",
+        qHi: "निम्नलिखित में से कौन तनाव / स्ट्रेस हार्मोन है?",
+        optsEn: ["Ethylene", "G.A.₃", "I.A.A.", "Abscisic acid"],
+        optsHi: ["इथिलीन", "जी.ए.₃", "आई.ए.ए.", "ऐबसिसिक एसिड"],
+        ans: 3,
+        expEn: "Abscisic acid (ABA) stimulates stomatal closure during water stress and increases plant tolerance to stresses.",
+        expHi: "ऐबसिसिक एसिड (ABA) प्रतिकूल परिस्थितियों में रंध्रों को बंद कर पौधों की रक्षा करता है, अतः इसे तनाव हार्मोन कहते हैं।"
+      },
+      {
+        id: "2025-31", year: "2025",
+        qEn: "Which of the following is most harmful to the ozone layer?",
+        qHi: "निम्नलिखित में से कौन ओजोन परत हेतु सर्वाधिक हानिकारक है?",
+        optsEn: ["SO₂", "CO₂", "Freon", "All of these"],
+        optsHi: ["SO₂", "CO₂", "फ्रिओन", "इनमें से सभी"],
+        ans: 2,
+        expEn: "Freons (Chlorofluorocarbons / CFCs) release active chlorine atoms in the stratosphere that catalytically degrade ozone.",
+        expHi: "फ्रिओन (CFCs) समतापमंडल में क्लोरीन मुक्त मूलक उत्पन्न कर ओजोन परत को सर्वाधिक क्षति पहुँचाते हैं।"
+      },
+      {
+        id: "2025-32", year: "2025",
+        qEn: "Which of the following is related to Kaziranga National Park?",
+        qHi: "निम्नलिखित में से कौन काजीरंगा राष्ट्रीय उद्यान से सम्बन्धित है?",
+        optsEn: ["Lion", "Tiger", "Panther", "Rhinoceros"],
+        optsHi: ["शेर", "बाघ", "तेंदुआ", "गैण्डा"],
+        ans: 3,
+        expEn: "Kaziranga National Park in Assam is world-famous for conserving the Indian one-horned Rhinoceros.",
+        expHi: "असम स्थित काजीरंगा राष्ट्रीय उद्यान एक सींग वाले भारतीय गैंडे (Rhinoceros) के संरक्षण के लिए प्रसिद्ध है।"
+      },
+      {
+        id: "2025-33", year: "2025",
+        qEn: "What is the number of biosphere reserves in India?",
+        qHi: "भारत में संरक्षित जैवमण्डल कितने हैं?",
+        optsEn: ["10", "18", "23", "41"],
+        optsHi: ["10", "18", "23", "41"],
+        ans: 1,
+        expEn: "India has 18 notified Biosphere Reserves aimed at biodiversity conservation and sustainable development.",
+        expHi: "भारत में कुल 18 संरक्षित जैवमण्डल (Biosphere Reserves) हैं।"
+      },
+      {
+        id: "2025-34", year: "2025",
+        qEn: "Which of the following fixes atmospheric nitrogen?",
+        qHi: "निम्नलिखित में से कौन नाइट्रोजन का स्थिरीकरण करता है?",
+        optsEn: ["Anabaena", "Ulva", "Ulothrix", "Spirogyra"],
+        optsHi: ["एनाबेना", "अल्वा", "यूलोथ्रिक्स", "स्पाइरोगाइरा"],
+        ans: 0,
+        expEn: "Anabaena is a filamentous cyanobacterium possessing specialized heterocyst cells for nitrogen fixation.",
+        expHi: "एनाबेना (Anabaena) एक नील-हरित शैवाल है जो हेटरोसिस्ट कोशिकाओं द्वारा नाइट्रोजन स्थिरीकरण करता है।"
+      },
+      {
+        id: "2025-35", year: "2025",
+        qEn: "What does Cry-toxin do in insect larvae?",
+        qHi: "क्राइ टॉक्सिन क्या करता है?",
+        optsEn: ["Swelling of cells", "Binding of epithelium of midgut", "Lysis of intestinal cells", "More than one of these"],
+        optsHi: ["कोशिकाओं को फुला देता है", "मध्य आन्त्र के एपिथिलियम को बन्ध करता है", "आन्त्र की कोशिकाओं को तोड़ देता है", "इनमें एक से अधिक कार्य करता है"],
+        ans: 3,
+        expEn: "Activated Cry-toxin binds to midgut epithelial cells, creates pores causing cell swelling and lysis, killing the insect.",
+        expHi: "क्राइ टॉक्सिन मध्य आन्त्र की उपकला से जुड़कर कोशिकाओं को फुला देता है और तोड़ (lysis) देता है।"
+      },
+      {
+        id: "2025-36", year: "2025",
+        qEn: "In which of the following is an extra pair of chromosomes found?",
+        qHi: "निम्नलिखित में से किसमें गुणसूत्र का एक अतिरिक्त जोड़ा पाया जाता है?",
+        optsEn: ["Trisomic", "Double trisomic", "Tetrasomic", "Nullisomic"],
+        optsHi: ["ट्राइसोमिक", "डबल ट्राइसोमिक", "टेट्रासोमिक", "नलीसोमिक"],
+        ans: 2,
+        expEn: "Tetrasomy (2n + 2) represents the presence of one extra pair of homologous chromosomes.",
+        expHi: "टेट्रासोमिक (2n + 2) अवस्था में गुणसूत्रों का एक अतिरिक्त जोड़ा पाया जाता है।"
+      },
+      {
+        id: "2025-38", year: "2025",
+        qEn: "Which of the following is an initial (start) codon?",
+        qHi: "निम्नलिखित में से कौन आरम्भिक कोडोन है?",
+        optsEn: ["UGA", "GUA", "AUG", "All of these"],
+        optsHi: ["UGA", "GUA", "AUG", "इनमें से सभी"],
+        ans: 2,
+        expEn: "AUG acts as the start/initiator codon during translation and codes for methionine.",
+        expHi: "AUG आरम्भिक कोडोन (Start codon) है जो मेथियोनिन अमीनो अम्ल को कोड करता है।"
+      },
+      {
+        id: "2025-40", year: "2025",
+        qEn: "Which of the following is related to the 'Yellow Revolution'?",
+        qHi: "निम्नलिखित में से किसका सम्बन्ध 'पीली क्रान्ति' से है?",
+        optsEn: ["Milk", "Egg", "Fish", "Oilseeds"],
+        optsHi: ["दूध", "अण्डा", "मछली", "तेलहन"],
+        ans: 3,
+        expEn: "Yellow Revolution in India is associated with a rapid increase in the production of edible oilseeds.",
+        expHi: "'पीली क्रान्ति' (Yellow Revolution) का सम्बन्ध तेलहन (Oilseeds) उत्पादन में वृद्धि से है।"
+      },
+      {
+        id: "2025-41", year: "2025",
+        qEn: "From which part of the plant is clove obtained?",
+        qHi: "पौधे के किस भाग से लौंग प्राप्त किया जाता है?",
+        optsEn: ["Flower", "Bud", "Fruit", "Seed"],
+        optsHi: ["पुष्प", "कली", "फल", "बीज"],
+        ans: 1,
+        expEn: "Clove (Syzygium aromaticum) is the dried, unopened flower bud.",
+        expHi: "लौंग पौधे की सूखी हुई पुष्प कली (Flower bud) से प्राप्त होता है।"
+      },
+      {
+        id: "2025-42", year: "2025",
+        qEn: "Which of the following is used to reduce the amount of cholesterol in the blood?",
+        qHi: "निम्नलिखित में से किसका प्रयोग रक्त में कोलेस्ट्रॉल की मात्रा को कम करने के लिए किया जाता है?",
+        optsEn: ["Statin", "Cyclosporin", "Lipase", "Streptokinase"],
+        optsHi: ["स्टाटीन", "साइक्लोस्पोरिन", "लाइपेज", "स्ट्रेप्टोकाइनेज"],
+        ans: 0,
+        expEn: "Statins produced by the yeast Monascus purpureus competitively inhibit the enzyme responsible for cholesterol synthesis.",
+        expHi: "स्टाटीन (Statin) रक्त में कोलेस्ट्रॉल के स्तर को कम करने के लिए प्रयुक्त होता है।"
+      },
+
+      // ==================== 2024 PAPER (PW/PYQ2024) ====================
+      {
+        id: "2024-1", year: "2024",
+        qEn: "After how many months of pregnancy do limbs and digits of embryo develop?",
+        qHi: "सगर्भता के कितने माह के बाद, भ्रूण के पाद एवं अंगुलियाँ विकसित होती हैं?",
+        optsEn: ["2 months", "3 months", "1 month", "6 months"],
+        optsHi: ["2 माह", "3 माह", "1 माह", "6 माह"],
+        ans: 0,
+        expEn: "By the end of the second month of pregnancy, the human foetus develops limbs and digits.",
+        expHi: "सगर्भता के 2 माह के अंत तक भ्रूण के पाद (हाथ-पैर) एवं अंगुलियाँ विकसित हो जाती हैं।"
+      },
+      {
+        id: "2024-2", year: "2024",
+        qEn: "Which of the following secretes a large amount of progesterone?",
+        qHi: "निम्नलिखित में से कौन भारी मात्रा में प्रोजेस्टेरॉन स्रावित करता है?",
+        optsEn: ["Graafian follicle", "Corpus albicans", "Corpus luteum", "Primary follicle"],
+        optsHi: ["ग्राफी पुटक", "श्वेत पिंड", "पीत पिंड", "प्राथमिक पुटक"],
+        ans: 2,
+        expEn: "After ovulation, the ruptured Graafian follicle transforms into the Corpus luteum, which secretes large amounts of progesterone to maintain the endometrium.",
+        expHi: "अण्डोत्सर्ग के बाद ग्राफी पुटक पीत पिंड (Corpus luteum) में बदल जाता है, जो भारी मात्रा में प्रोजेस्टेरॉन स्रावित करता है।"
+      },
+      {
+        id: "2024-3", year: "2024",
+        qEn: "After ovulation the ovum is surrounded by a group of cells called:",
+        qHi: "अण्डोत्सर्ग के पश्चात् अंडाणु किस कोशिका समूह से घिरा होता है?",
+        optsEn: ["Corona radiata", "Zona pellucida", "Granulosa cells", "Theca layer"],
+        optsHi: ["अरीय किरीट (कोरोना रेडियटा)", "जोना पेल्यूसिडा", "कणिकामय कोशिकाएँ", "प्रावरक स्तर (थीका लेयर)"],
+        ans: 0,
+        expEn: "The ovulated secondary oocyte is surrounded by the acellular zona pellucida and an outer cellular layer called corona radiata.",
+        expHi: "अण्डोत्सर्ग के पश्चात् अंडाणु अरीय किरीट (Corona radiata) नामक कोशिका समूह से घिरा होता है।"
+      },
+      {
+        id: "2024-4", year: "2024",
+        qEn: "Which of the following cells is haploid?",
+        qHi: "निम्नलिखित में से कौन कोशिका अगुणित है?",
+        optsEn: ["Oogonia", "Primary oocyte", "Secondary oocyte", "Zygote"],
+        optsHi: ["अंडजननी", "प्राथमिक अंडक", "द्वितीयक अंडक", "युग्मनज"],
+        ans: 2,
+        expEn: "Primary oocyte (2n) completes Meiosis I to form a haploid (n) Secondary oocyte and first polar body.",
+        expHi: "द्वितीयक अंडक (Secondary oocyte) प्रथम अर्धसूत्री विभाजन के बाद बनता है और यह अगुणित (n) होता है।"
+      },
+      {
+        id: "2024-5", year: "2024",
+        qEn: "A new contraceptive pill which is non-steroidal is referred as:",
+        qHi: "एक नयी गर्भ निरोधक गोली, जो गैर-स्टेराइडल है, उसे क्या कहते हैं?",
+        optsEn: ["LNG 20", "Progestasert", "Saheli", "Lippes loop"],
+        optsHi: ["एल एन जी 20", "प्रोजेस्टासेट", "सहेली", "लिप्पेस लूप"],
+        ans: 2,
+        expEn: "Saheli (developed at CDRI, Lucknow) is a once-a-week non-steroidal oral contraceptive pill containing centchroman.",
+        expHi: "सहेली (Saheli) एक गैर-स्टेराइडल (non-steroidal) साप्ताहिक गर्भनिरोधक गोली है।"
+      },
+      {
+        id: "2024-7", year: "2024",
+        qEn: "Which of the following IUDs is hormone releasing?",
+        qHi: "निम्नलिखित में से कौन अंतः गर्भाशयी युक्ति हॉर्मोन मोचक है?",
+        optsEn: ["Multiload 375", "LNG-20", "Lippes loop", "Cu-T"],
+        optsHi: ["मल्टीलोड 375", "एल एन जी-20", "लिप्पेस लूप", "कॉपर-टी"],
+        ans: 1,
+        expEn: "LNG-20 and Progestasert are hormone-releasing IUDs, while Cu-T and Multiload 375 are copper-releasing IUDs.",
+        expHi: "LNG-20 एक हार्मोन-मोचक अंतः गर्भाशयी युक्ति (IUD) है।"
+      },
+      {
+        id: "2024-8", year: "2024",
+        qEn: "Which of the following statements is incorrect about DNA replication?",
+        qHi: "निम्नलिखित में से कौन-सा कथन डीएनए की प्रतिकृति के बारे में असत्य है?",
+        optsEn: [
+          "DNA replication is semi-conservative",
+          "Main enzyme for DNA replication is DNA polymerase",
+          "Mutation appears due to error in replication",
+          "Replication on both strands of DNA is continuous"
+        ],
+        optsHi: [
+          "डीएनए का अर्धसंरक्षी प्रतिकृति होता है",
+          "डीएनए की प्रतिकृति का प्रमुख एंजाइम डीएनए पॉलीमेरेज है",
+          "प्रतिकृति में किसी भी गलती के परिणामस्वरूप उत्परिवर्तन होता है",
+          "डीएनए की दोनों लड़ियों पर प्रतिकृति सतत् होता है"
+        ],
+        ans: 3,
+        expEn: "DNA replication is continuous on the leading strand (3'→5' template) and discontinuous (Okazaki fragments) on the lagging strand.",
+        expHi: "डीएनए प्रतिकृति एक रज्जुक पर सतत् तथा दूसरे रज्जुक पर असंतत् (ओकाजाकी खंडों में) होती है।"
+      },
+      {
+        id: "2024-9", year: "2024",
+        qEn: "Which of the following enzymes is responsible for transcription of ribosomal RNA (rRNA)?",
+        qHi: "निम्नलिखित में से कौन एंजाइम राइबोसोमल आरएनए के अनुलेखन हेतु उत्तरदायी है?",
+        optsEn: ["RNA polymerase", "RNA polymerase I", "RNA polymerase II", "RNA polymerase III"],
+        optsHi: ["आरएनए पॉलीमेरेज", "आरएनए पॉलीमेरेज I", "आरएनए पॉलीमेरेज II", "आरएनए पॉलीमेरेज III"],
+        ans: 1,
+        expEn: "In eukaryotes, RNA polymerase I transcribes rRNAs (28S, 18S, and 5.8S), RNA pol II transcribes hnRNA, and RNA pol III transcribes tRNA.",
+        expHi: "यूकैरियोट्स में RNA पॉलीमेरेज I राइबोसोमल आरएनए (rRNA) का अनुलेखन करता है।"
+      },
+      {
+        id: "2024-11", year: "2024",
+        qEn: "What is the role of y gene in lac operon?",
+        qHi: "लैक ऑपेरान में y जीन की भूमिका क्या है?",
+        optsEn: [
+          "Codes for β-galactosidase",
+          "Codes for permease",
+          "Codes for repressor gene",
+          "Codes for transacetylase"
+        ],
+        optsHi: [
+          "बीटा गैलेक्टोसाइडेज का कूट लेखन",
+          "परमीएज का कूट लेखन",
+          "दमनकारी जीन का कूट लेखन",
+          "ट्रांसएसिटीलेज का कूट लेखन"
+        ],
+        ans: 1,
+        expEn: "In the lac operon, z codes for β-galactosidase, y codes for permease, and a codes for transacetylase.",
+        expHi: "लैक ऑपेरान में y जीन परमीएज (Permease) एंजाइम का कूट लेखन करता है।"
+      },
+      {
+        id: "2024-15", year: "2024",
+        qEn: "Amount of which vitamin increases after conversion of milk into curd?",
+        qHi: "दूध को दही में बदलने से किस विटामिन की मात्रा बढ़ती है?",
+        optsEn: ["Vitamin B₁₂", "Vitamin A", "Vitamin C", "Vitamin B₆"],
+        optsHi: ["विटामिन B₁₂", "विटामिन A", "विटामिन C", "विटामिन B₆"],
+        ans: 0,
+        expEn: "Lactic Acid Bacteria (LAB) convert milk into curd and improve its nutritional quality by increasing Vitamin B₁₂.",
+        expHi: "लैक्टिक एसिड बैक्टीरिया दूध को दही में बदलते समय विटामिन B₁₂ की मात्रा बढ़ा देते हैं।"
+      },
+      {
+        id: "2024-16", year: "2024",
+        qEn: "Alexander Fleming discovered penicillin while working on which of the following bacteria?",
+        qHi: "निम्नलिखित में से किस बैक्टीरिया पर कार्य करने के क्रम में अलेक्जेंडर फ्लेमिंग ने पेनीसीलिन की खोज की?",
+        optsEn: ["Streptococcus", "Acetobacter", "Staphylococcus", "Lactobacillus"],
+        optsHi: ["स्ट्रेप्टोकोक्कस", "एसिटोबैक्टर", "स्टैफिलोकोक्कस", "लैक्टोबैसिलस"],
+        ans: 2,
+        expEn: "Alexander Fleming observed that Penicillium notatum mould inhibited the growth of Staphylococcus bacteria.",
+        expHi: "अलेक्जेंडर फ्लेमिंग ने स्टैफिलोकोक्कस (Staphylococcus) जीवाणु पर कार्य करते समय पेनीसीलिन की खोज की।"
+      },
+      {
+        id: "2024-18", year: "2024",
+        qEn: "Capacity to generate a whole plant from a plant cell/explant is called:",
+        qHi: "पादप कोशिका से संपूर्ण पौधा बनाने की क्षमता को क्या कहते हैं?",
+        optsEn: ["Tissue culture", "Pluripotency", "Totipotency", "Micropropagation"],
+        optsHi: ["ऊतक संवर्धन", "बहुसशक्तता", "पूर्ण सशक्तता (Totipotency)", "सूक्ष्म प्रवर्धन"],
+        ans: 2,
+        expEn: "Totipotency is the inherent genetic ability of a single plant cell to regenerate into a complete whole plant.",
+        expHi: "किसी एकल पादप कोशिका से संपूर्ण पौधा विकसित करने की क्षमता को पूर्ण सशक्तता (Totipotency) कहते हैं।"
+      },
+      {
+        id: "2024-19", year: "2024",
+        qEn: "Hisardale is a breed of which of the following animals?",
+        qHi: "हिसारडैल निम्नलिखित जानवरों में से किसका नस्ल है?",
+        optsEn: ["Cow", "Sheep", "Buffalo", "Chicken"],
+        optsHi: ["गाय", "भेड़", "भैंस", "मुर्गा"],
+        ans: 1,
+        expEn: "Hisardale is a new cross-breed of sheep developed in Punjab by crossing Bikaneri ewes and Marino rams.",
+        expHi: "हिसारडैल बीकानेरी भेड़ों और मेरिनो मेढ़ों के संकरण से विकसित भेड़ (Sheep) की एक नस्ल है।"
+      },
+      {
+        id: "2024-21", year: "2024",
+        qEn: "Reason for movement of DNA fragments towards anode in electrophoresis is DNA fragments being:",
+        qHi: "डीएनए के खण्डों का गमन एनोड की तरफ इलेक्ट्रोफोरेसिस में होने का कारण है, डिएनए खण्डों का:",
+        optsEn: ["Negatively charged", "Positively charged", "Neutral", "Charged with both types"],
+        optsHi: ["ऋण आवेशित होना", "धन आवेशित होना", "उदासीन होना", "दोनों तरह के आवेश से आवेशित होना"],
+        ans: 0,
+        expEn: "Due to negatively charged phosphate groups in the sugar-phosphate backbone, DNA migrates toward the positive anode.",
+        expHi: "फॉस्फेट समूह के कारण डीएनए खंड ऋण आवेशित (Negatively charged) होते हैं और धनाग्र (Anode) की ओर बढ़ते हैं।"
+      },
+      {
+        id: "2024-24", year: "2024",
+        qEn: "Which of the following plants is referred to as 'Terror of Bengal'?",
+        qHi: "निम्नलिखित में से किस पौधे को 'बंगाल का आतंक' कहा जाता है?",
+        optsEn: ["Water hyacinth", "Bamboo", "Lantana", "Parthenium"],
+        optsHi: ["जलकुम्भी", "बाँस", "लैण्टाना", "पारथेनियम"],
+        ans: 0,
+        expEn: "Water hyacinth (Eichhornia crassipes) drains oxygen from water bodies and multiplies rapidly, earning the name 'Terror of Bengal'.",
+        expHi: "जलकुम्भी (Water hyacinth) जलाशयों में तेजी से फैलकर ऑक्सीजन कम कर देती है, जिसे 'बंगाल का आतंक' कहते हैं।"
+      },
+      {
+        id: "2024-26", year: "2024",
+        qEn: "Which of the following cells divides to form two male gametes in angiospermic plants?",
+        qHi: "आवृतबीजी पौधों में निम्नलिखित में से किस कोशिका के विभाजन के पश्चात् दो नर युग्मक बनते हैं?",
+        optsEn: ["Vegetative cell", "Generative cell", "Microspore mother cell", "Microspore"],
+        optsHi: ["कायिक कोशिका", "जनन कोशिका", "लघु बीजाणु मातृ कोशिका", "लघु बीजाणु"],
+        ans: 1,
+        expEn: "The generative cell of a pollen grain divides mitotically to give rise to two haploid male gametes.",
+        expHi: "परागकण की जनन कोशिका (Generative cell) समसूत्री विभाजन द्वारा दो नर युग्मक बनाती है।"
+      },
+      {
+        id: "2024-29", year: "2024",
+        qEn: "What is the therapeutic use of alpha-1-antitrypsin?",
+        qHi: "एल्फा-1-एंटीट्रिप्सीन की उपयोगिता क्या है?",
+        optsEn: ["In treatment of emphysema", "In treatment of asthma", "As insecticidal protein", "In treatment of diabetes"],
+        optsHi: ["एम्फाइसेमा के उपचार में", "अस्थमा के उपचार में", "कीटनाशक प्रोटीन के रूप में", "मधुमेह के उपचार में"],
+        ans: 0,
+        expEn: "Human protein alpha-1-antitrypsin produced via transgenic animals is used to treat emphysema.",
+        expHi: "एल्फा-1-एंटीट्रिप्सीन का उपयोग एम्फाइसेमा (Emphysema) रोग के उपचार में किया जाता है।"
+      },
+      {
+        id: "2024-31", year: "2024",
+        qEn: "At what pH does the insecticidal protein synthesized by Bacillus thuringiensis become active?",
+        qHi: "किस pH पर बैसीलस थूरीनजिएंसीस के द्वारा संश्लेषित कीटनाशक प्रोटीन सक्रिय हो जाता है?",
+        optsEn: ["Acidic pH", "Alkaline pH", "Neutral pH", "First acidic then alkaline pH"],
+        optsHi: ["अम्लीय pH", "क्षारीय pH", "उदासीन pH", "पहले अम्लीय फिर क्षारीय pH"],
+        ans: 1,
+        expEn: "The inactive Bt protoxin dissolves and becomes active in the alkaline pH of the insect's midgut.",
+        expHi: "कीट की आंत के क्षारीय pH (Alkaline pH) में निष्क्रिय प्रोटॉक्सिन सक्रिय कीटनाशक प्रोटीन में बदल जाता है।"
+      },
+      {
+        id: "2024-34", year: "2024",
+        qEn: "Which organization in India makes decisions regarding the validity of GM research and safety of introducing GM organisms?",
+        qHi: "निम्नलिखित में से कौन संगठन जी.एम. अनुसंधान संबंधी कार्यों की वैधानिकता एवं जी.एम. जीवों के सन्निवेश की सुरक्षा पर निर्णय लेती है?",
+        optsEn: ["Department of Science and Technology", "Department of Biotechnology", "GEAC", "Indian Patent Office"],
+        optsHi: ["विज्ञान एवं प्रौद्योगिकी विभाग", "जैव प्रौद्योगिकी विभाग", "जी.इ.ए.सी. (GEAC)", "भारतीय एकस्व कार्यालय"],
+        ans: 2,
+        expEn: "GEAC (Genetic Engineering Appraisal Committee) regulates GM research and public safety of GMOs in India.",
+        expHi: "GEAC (जेनेटिक इंजीनियरिंग मूल्यांकन समिति) भारत में जी.एम. जीवों की सुरक्षा एवं वैधानिकता पर निर्णय लेती है।"
+      },
+      {
+        id: "2024-41", year: "2024",
+        qEn: "From which of the following bacteria is thermostable DNA polymerase (Taq polymerase) isolated?",
+        qHi: "निम्नलिखित में से किस जीवाणु से तापस्थायी डीएनए पॉलीमेरेज प्राप्त किया जाता है?",
+        optsEn: ["Agrobacterium", "Thermus aquaticus", "Methanobacterium", "Archaebacteria"],
+        optsHi: ["एग्रोबैक्टिरियम", "थर्मस एक्वेटिकस", "मेथेनोबैक्टीरियम", "आर्किबैक्टीरिया"],
+        ans: 1,
+        expEn: "Taq polymerase is isolated from the thermophilic bacterium Thermus aquaticus and remains active during high-temperature PCR denaturation.",
+        expHi: "तापस्थायी डीएनए पॉलीमेरेज (Taq polymerase) थर्मस एक्वेटिकस (Thermus aquaticus) जीवाणु से प्राप्त किया जाता है।"
+      },
+      {
+        id: "2024-43", year: "2024",
+        qEn: "HIV attacks on which of the following immune cells?",
+        qHi: "HIV निम्न में किस कोशिका पर आक्रमण करता है?",
+        optsEn: ["B-cells", "RBCs", "Epithelial cell", "T-helper cell"],
+        optsHi: ["B-कोशिका", "लाल रक्त कोशिका", "इपीथिलियल कोशिका", "T-हेल्पर कोशिका"],
+        ans: 3,
+        expEn: "HIV enters macrophages and progressively destroys T-helper (CD4+) lymphocytes, leading to immunodeficiency.",
+        expHi: "HIV वायरस विशेष रूप से T-हेल्पर (CD4+) कोशिकाओं पर आक्रमण कर प्रतिरक्षा तंत्र को कमजोर करता है।"
+      },
+      {
+        id: "2024-68", year: "2024",
+        qEn: "Which of the following antibodies is abundantly found in colostrum?",
+        qHi: "निम्नलिखित में से किसकी प्रचुरता कोलोस्ट्रम में होती है?",
+        optsEn: ["IgA", "IgG", "IgM", "IgD"],
+        optsHi: ["IgA", "IgG", "IgM", "IgD"],
+        ans: 0,
+        expEn: "Colostrum (yellowish mother's first milk) is rich in IgA antibodies, providing passive immunity to the newborn.",
+        expHi: "माँ के प्रथम दूध (कोलोस्ट्रम) में IgA प्रतिरक्षी की प्रचुरता होती है जो नवजात की रक्षा करती है।"
+      },
+      {
+        id: "2024-70", year: "2024",
+        qEn: "Which fever is confirmed by Widal test?",
+        qHi: "विडाल परीक्षण से किस ज्वर की पुष्टि होती है?",
+        optsEn: ["Malaria", "Typhoid", "AIDS", "Pneumonia"],
+        optsHi: ["मलेरिया", "टाइफॉइड", "एड्स", "निमोनिया"],
+        ans: 1,
+        expEn: "Typhoid fever caused by Salmonella typhi is confirmed by the serological Widal test.",
+        expHi: "टाइफॉइड ज्वर (Salmonella typhi द्वारा) की पुष्टि विडाल परीक्षण (Widal test) से होती है।"
+      },
+
+      // ==================== 2023 PAPER (PW/PYQ2023) ====================
+      {
+        id: "2023-1", year: "2023",
+        qEn: "Which gene provides herbicide-resistant properties in transgenic plants?",
+        qHi: "पौधों में शाकनाशी प्रतिरोधी जीन कौन-सा है?",
+        optsEn: ["Bt", "Ct", "Mt", "Gst"],
+        optsHi: ["Bt", "Ct", "Mt", "Gst"],
+        ans: 3,
+        expEn: "The GST (Glutathione S-transferase) gene confers herbicide resistance in genetically modified plants.",
+        expHi: "GST (Glutathione S-transferase) एंजाइम जीन पौधों को शाकनाशी (herbicide) के प्रति प्रतिरोधी बनाता है।"
+      },
+      {
+        id: "2023-2", year: "2023",
+        qEn: "'Golden rice' is a biofortified variety of rice that is rich in:",
+        qHi: "'सुनहरा धान' ऐसा चावल है जो समृद्ध है:",
+        optsEn: ["Iron", "β-carotene", "Lysine", "Vitamin C"],
+        optsHi: ["आयरन में", "β-कैरोटीन में", "लाइसीन में", "विटामिन सी में"],
+        ans: 1,
+        expEn: "Golden rice is genetically enriched with β-carotene, a precursor of Vitamin A.",
+        expHi: "सुनहरा धान (Golden rice) β-कैरोटीन (विटामिन A का पूर्ववर्ती) से समृद्ध होता है।"
+      },
+      {
+        id: "2023-4", year: "2023",
+        qEn: "Which form of RNA has a clover-leaf-like secondary structure?",
+        qHi: "RNA के किस रूप की संरचना त्रिपर्णी (clover-leaf) जैसी होती है?",
+        optsEn: ["mRNA", "rRNA", "hnRNA", "tRNA"],
+        optsHi: ["mRNA", "rRNA", "hnRNA", "tRNA"],
+        ans: 3,
+        expEn: "The 2D secondary structure of transfer RNA (tRNA) looks like a clover-leaf.",
+        expHi: "tRNA की द्वितीयक संरचना त्रिपर्णी (Clover-leaf) के आकार की होती है।"
+      },
+      {
+        id: "2023-6", year: "2023",
+        qEn: "DNA and RNA are similar in:",
+        qHi: "DNA तथा RNA समान हैं:",
+        optsEn: [
+          "Being capable of self-duplication",
+          "Having the same pentose sugars",
+          "Being polymers of nucleotides",
+          "Having the same pyrimidine bases"
+        ],
+        optsHi: [
+          "द्विगुणन में सक्षम होने के नाते",
+          "समान शर्करा होने के कारण",
+          "न्यूक्लियोटाइड के बहुलक होने के नाते",
+          "समान पाइरीमिडीन क्षार होने के कारण"
+        ],
+        ans: 2,
+        expEn: "Both DNA and RNA are polynucleotides (polymers composed of nucleotide monomers).",
+        expHi: "DNA तथा RNA दोनों ही न्यूक्लियोटाइड के बहुलक (Polymers of nucleotides) होते हैं।"
+      },
+      {
+        id: "2023-8", year: "2023",
+        qEn: "Satellite DNA is a very useful tool in:",
+        qHi: "सैटेलाइट डीएनए एक उपयोगी साधन है:",
+        optsEn: ["Sex determination", "Organ culture", "Forensic science", "Tissue culture"],
+        optsHi: ["लिंग निर्धारण का", "अंग संवर्धन का", "फोरेंसिक विज्ञान का", "ऊतक संवर्धन का"],
+        ans: 2,
+        expEn: "Satellite DNA (VNTRs) forms the basis of DNA fingerprinting, widely used in forensic science and paternity testing.",
+        expHi: "सैटेलाइट डीएनए (VNTRs) डीएनए फिंगरप्रिंटिंग का आधार है, जो फोरेंसिक विज्ञान में अत्यधिक उपयोगी है।"
+      },
+      {
+        id: "2023-10", year: "2023",
+        qEn: "Manas Wildlife Sanctuary is located in which state?",
+        qHi: "मानस अभयारण्य अवस्थित है:",
+        optsEn: ["In Assam", "In Bihar", "In Gujarat", "In Rajasthan"],
+        optsHi: ["असम में", "बिहार में", "गुजरात में", "राजस्थान में"],
+        ans: 0,
+        expEn: "Manas National Park and Wildlife Sanctuary is located in Assam.",
+        expHi: "मानस वन्यजीव अभयारण्य असम (Assam) राज्य में स्थित है।"
+      },
+      {
+        id: "2023-11", year: "2023",
+        qEn: "Which of the following is NOT a restriction enzyme?",
+        qHi: "निम्नांकित में से कौन-सा प्रतिबंधन एंजाइम नहीं है?",
+        optsEn: ["EcoRI", "BamHI", "HindIII", "Pectinase"],
+        optsHi: ["Eco RI", "Bam HI", "Hind III", "पेक्टिनेज"],
+        ans: 3,
+        expEn: "EcoRI, BamHI, and HindIII are restriction endonucleases, whereas Pectinase digests pectin in plant cell walls.",
+        expHi: "पेक्टिनेज (Pectinase) पादप कोशिका भित्ति के पेक्टिन को पचाने वाला एंजाइम है, यह प्रतिबंधन एंजाइम नहीं है।"
+      },
+      {
+        id: "2023-13", year: "2023",
+        qEn: "Vegetative propagation in onion takes place by:",
+        qHi: "प्याज में प्रवर्धन होता है:",
+        optsEn: ["By leaves", "By rhizomes", "By seeds", "By bulbs"],
+        optsHi: ["पत्तियों द्वारा", "प्रकंद द्वारा", "बीज द्वारा", "बल्ब द्वारा"],
+        ans: 3,
+        expEn: "Onion (Allium cepa) propagates vegetatively through tunicated underground bulbs.",
+        expHi: "प्याज में कायिक प्रवर्धन शल्क कंद या बल्ब (Bulb) द्वारा होता है।"
+      },
+      {
+        id: "2023-14", year: "2023",
+        qEn: "In which of the following is a hemochorial placenta found?",
+        qHi: "हीमोकोरियल अपरा निम्नांकित में से किसमें पाया जाता है?",
+        optsEn: ["In cats", "In dogs", "In humans", "In horses"],
+        optsHi: ["बिल्ली में", "कुत्तों में", "मानव में", "घोड़ों में"],
+        ans: 2,
+        expEn: "Humans possess a hemochorial placenta where fetal chorionic villi are bathed directly in maternal blood.",
+        expHi: "मनुष्यों में हीमोकोरियल अपरा (Hemochorial placenta) पाया जाता है।"
+      },
+      {
+        id: "2023-20", year: "2023",
+        qEn: "The DNA fragments separated on agarose gel can be visualized after staining with:",
+        qHi: "एगारोज जेल पर अलग किए गए DNA के टुकड़ों को किससे रंगने के बाद देखा जा सकता है?",
+        optsEn: ["Aniline blue", "Ethidium bromide", "Bromophenol blue", "Acetocarmine"],
+        optsHi: ["एनीलीन ब्लू", "इथीडियम ब्रोमाइड", "ब्रोमोफीनॉल ब्लू", "एसीटोकारमीन"],
+        ans: 1,
+        expEn: "DNA fragments stained with Ethidium bromide emit bright orange fluorescence under UV radiation.",
+        expHi: "इथीडियम ब्रोमाइड (Ethidium bromide) से अभिरंजित डीएनए खंड पराबैंगनी (UV) प्रकाश में चमकीले नारंगी दिखाई देते हैं।"
+      },
+      {
+        id: "2023-26", year: "2023",
+        qEn: "The assisted reproductive technique in which a sperm is directly injected into an ovum is:",
+        qHi: "एक शुक्राणु को सीधा अण्डाणु में प्रवेश कराने की विधि है:",
+        optsEn: ["ET", "ICSI", "GIFT", "ZIFT"],
+        optsHi: ["ET", "ICSI", "GIFT", "ZIFT"],
+        ans: 1,
+        expEn: "ICSI (Intra Cytoplasmic Sperm Injection) is a specialized procedure to form an embryo in the laboratory by directly injecting a sperm into the ovum.",
+        expHi: "ICSI (इंट्रा साइटोप्लाज्मिक स्पर्म इंजेक्शन) विधि में एक शुक्राणु को सीधे अण्डाणु में इंजेक्ट किया जाता है।"
+      },
+      {
+        id: "2023-30", year: "2023",
+        qEn: "Which stage of Prophase I is characterized by crossing over?",
+        qHi: "विनिमय (Crossing over) किस अवस्था की विशेषता है?",
+        optsEn: ["Leptotene", "Zygotene", "Pachytene", "Diakinesis"],
+        optsHi: ["लेप्टोटीन", "जाइगोटीन", "पैकीटीन", "डायाकाइनेसिस"],
+        ans: 2,
+        expEn: "Crossing over (exchange of genetic segments between non-sister chromatids) occurs during the Pachytene stage.",
+        expHi: "जीन विनिमय (Crossing over) अर्धसूत्री विभाजन की पैकीटीन (Pachytene) अवस्था में होता है।"
+      },
+      {
+        id: "2023-36", year: "2023",
+        qEn: "What is the ploidy of chromosomes in the endosperm of angiosperm plants?",
+        qHi: "आवृतबीजी पौधों के भ्रूणपोष में गुणसूत्रों की सूत्रगुणता क्या होती है?",
+        optsEn: ["n", "3n", "2n", "both (a) and (b)"],
+        optsHi: ["n", "3n", "2n", "(a) और (b) दोनों"],
+        ans: 1,
+        expEn: "Due to triple fusion in angiosperms, the primary endosperm nucleus and endosperm are triploid (3n).",
+        expHi: "त्रिसंलयन (Triple fusion) के फलस्वरूप आवृतबीजी पौधों का भ्रूणपोष त्रिगुणित (3n) होता है।"
+      },
+      {
+        id: "2023-41", year: "2023",
+        qEn: "An example of ex-situ conservation is:",
+        qHi: "बाह्यस्थाने (Ex-situ) संरक्षण का उदाहरण है:",
+        optsEn: ["Seed Bank", "National Park", "Sacred Grove", "Biosphere Reserve"],
+        optsHi: ["बीज बैंक", "राष्ट्रीय उद्यान", "पवित्र उपवन", "जैवमण्डल आरक्षित क्षेत्र"],
+        ans: 0,
+        expEn: "Seed banks, zoological parks, and botanical gardens protect biodiversity outside their natural habitats (ex-situ).",
+        expHi: "बीज बैंक (Seed Bank) बाह्यस्थाने संरक्षण (Ex-situ conservation) का प्रमुख उदाहरण है।"
+      },
+      {
+        id: "2023-45", year: "2023",
+        qEn: "The queen bee develops from a fertilized egg and its larva feeds on:",
+        qHi: "रानी मधुमक्खी निषेचित अंडे से उत्पन्न होती है तथा इसका लार्वा खाता है:",
+        optsEn: ["Honey", "Pollen", "Royal jelly", "Microbes"],
+        optsHi: ["शहद", "पराग", "रॉयल जेली", "सूक्ष्मजीव"],
+        ans: 2,
+        expEn: "A diploid female larva fed exclusively on nutrient-rich Royal Jelly develops into a fertile Queen bee.",
+        expHi: "निषेचित अंडे से निकले लार्वा को रॉयल जेली (Royal jelly) खिलाने पर वह रानी मधुमक्खी बनती है।"
+      },
+      {
+        id: "2023-52", year: "2023",
+        qEn: "Which palindromic sequence of DNA does the EcoRI restriction enzyme cut?",
+        qHi: "EcoRI प्रतिबंधन एंजाइम डीएनए के किस अनुक्रम को काटता है?",
+        optsEn: ["-GTATATC-", "-AAGCTT-", "-AAGTTC-", "-GAATTC-"],
+        optsHi: ["-GTATATC-", "-AAGCTT-", "-AAGTTC-", "-GAATTC-"],
+        ans: 3,
+        expEn: "EcoRI recognizes the 6-bp palindromic sequence 5'-GAATTC-3' and cuts between G and A.",
+        expHi: "EcoRI प्रतिबंधन एंजाइम 5'-GAATTC-3' अनुक्रम को पहचानकर काटता है।"
+      },
+      {
+        id: "2023-57", year: "2023",
+        qEn: "Autosomal primary non-disjunction disease is:",
+        qHi: "ऑटोसोमल प्राथमिक नॉन-डिसजंक्शन के कारण होने वाला रोग है:",
+        optsEn: ["Sickle Cell Anemia", "Klinefelter syndrome", "Turner syndrome", "Down's syndrome"],
+        optsHi: ["दात्र कोशिका अरक्तता", "क्लाइनफेल्टर सिण्ड्रोम", "टर्नर सिण्ड्रोम", "डाउन्स सिण्ड्रोम"],
+        ans: 3,
+        expEn: "Down's syndrome is caused by trisomy of autosome 21 (47 chromosomes) due to chromosomal non-disjunction.",
+        expHi: "डाउन्स सिण्ड्रोम 21वें ऑटोसोम की ट्राइसोमी (नॉन-डिसजंक्शन) के कारण होने वाला विकार है।"
+      },
+      {
+        id: "2023-63", year: "2023",
+        qEn: "A tumor-inducing (Ti) plasmid widely used in the production of transgenic plants belongs to:",
+        qHi: "एक ट्यूमर उत्प्रेरक प्लाज्मिड जिसका व्यापक रूप से पारजीवी पौधों के उत्पादन में उपयोग किया जाता है, वह है:",
+        optsEn: ["Bacillus thuringiensis", "Agrobacterium tumefaciens", "Staphylococcus aureus", "E. coli"],
+        optsHi: ["बैसीलस थुरिंजिएंसिस", "एग्रोबैक्टेरियम ट्यूमीफेसियेंस", "स्टेफाइलोकोक्कस औरयस", "ई. कोलाई"],
+        ans: 1,
+        expEn: "Agrobacterium tumefaciens delivers T-DNA via its Ti plasmid and is used as a natural genetic engineer for plants.",
+        expHi: "एग्रोबैक्टेरियम ट्यूमीफेसियेंस के Ti-प्लाज्मिड का उपयोग पारजीवी पौधों के निर्माण में किया जाता है।"
+      },
+      {
+        id: "2023-66", year: "2023",
+        qEn: "The BOD of wastewater is estimated by measuring the amount of:",
+        qHi: "अपशिष्ट जल के BOD का अनुमान किनकी मात्रा को मापकर लगाया जाता है?",
+        optsEn: ["Oxygen consumption", "Oxygen exhaust", "Biodegradable organic matter", "Total organic matter"],
+        optsHi: ["ऑक्सीजन की खपत", "ऑक्सीजन निकास", "जैव निम्नीकरणीय कार्बनिक पदार्थ", "कुल जैविक पदार्थ"],
+        ans: 0,
+        expEn: "Biochemical Oxygen Demand (BOD) measures the amount of dissolved oxygen consumed by microorganisms to oxidize organic matter.",
+        expHi: "BOD का अनुमान सूक्ष्मजीवों द्वारा कार्बनिक पदार्थों के अपघटन में हुई ऑक्सीजन की खपत को मापकर लगाया जाता है।"
+      }
+    ];
+
+    /* =========================================================================
+       4. SECTION B SUBJECTIVE BANK (2 MARKS & 5 MARKS FROM 2023-2025 PDFS)
+       ========================================================================= */
+    const SUBJECTIVE_BANK = [
+      {
+        year: "2025", marks: 2,
+        qEn: "What is morula?",
+        qHi: "मोरूला क्या है?",
+        aEn: "Morula is a solid mass of 16–32 cells (blastomeres) formed by rapid mitotic cleavage of a fertilized egg (zygote). It represents the early embryonic stage right before blastocyst formation.",
+        aHi: "मोरूला 16–32 कोशिकाओं का एक ठोस पिंड है जो निषेचित अंडे (युग्मनज) के विदलन द्वारा बनता है। यह ब्लास्टुला के निर्माण से पहले की प्रारंभिक भ्रूणीय अवस्था है।"
+      },
+      {
+        year: "2025", marks: 2,
+        qEn: "What is Klinefelter syndrome?",
+        qHi: "क्लाइनफेल्टर सिण्ड्रोम क्या है?",
+        aEn: "Klinefelter syndrome is a chromosomal disorder in males caused by the presence of an extra X chromosome (47, XXY karyotype). Symptoms include overall masculine development with feminine traits (gynaecomastia), underdeveloped testes, and sterility.",
+        aHi: "यह पुरुषों में एक आनुवंशिक विकार है जिसमें एक अतिरिक्त X गुणसूत्र (44 + XXY = 47) होता है। लक्षण: अविकसित वृषण, बाँझपन और स्त्रीलिंगी शारीरिक विशेषताएँ (गाइनेकोमैस्टिया)।"
+      },
+      {
+        year: "2025", marks: 2,
+        qEn: "What are sacred groves?",
+        qHi: "पवित्र उपवन क्या हैं?",
+        aEn: "Sacred groves are patches of natural forests protected by local communities due to religious and cultural traditions. Cutting trees or hunting is strictly prohibited, making them vital in-situ reservoirs of rare and endemic species.",
+        aHi: "पवित्र उपवन प्राकृतिक वनों के ऐसे खंड हैं जिन्हें धार्मिक एवं सांस्कृतिक मान्यताओं के कारण स्थानीय समुदायों द्वारा संरक्षित किया जाता है। ये दुर्लभ एवं स्थानिक प्रजातियों के संरक्षण में महत्वपूर्ण भूमिका निभाते हैं।"
+      },
+      {
+        year: "2025", marks: 5,
+        qEn: "Describe the process of sex-determination in honeybees.",
+        qHi: "मधुमक्खियों में लिंग निर्धारण की प्रक्रिया का वर्णन करें।",
+        aEn: "Honeybees exhibit a haplodiploid sex-determination system based on chromosome sets (ploidy):\n1. Fertilized eggs (diploid, 2n = 32) develop into females (Queen if fed royal jelly, or sterile Worker bees on ordinary diet).\n2. Unfertilized eggs develop via parthenogenesis into haploid males/drones (n = 16). Drones produce sperms by mitosis and have no father.",
+        aHi: "मधुमक्खियाँ अगुणित-द्विगुणित (Haplodiploid) लिंग निर्धारण प्रणाली प्रदर्शित करती हैं:\n1. निषेचित अंडे (द्विगुणित, 2n = 32) मादाओं (रानी या श्रमिक मक्खी) में विकसित होते हैं।\n2. अनिषेचित अंडे अनिषेकजनन (Parthenogenesis) द्वारा अगुणित नर/ड्रोन (n = 16) में विकसित होते हैं।"
+      },
+      {
+        year: "2024", marks: 2,
+        qEn: "What is MOET? Explain briefly.",
+        qHi: "मोएट (MOET) क्या है?",
+        aEn: "MOET stands for Multiple Ovulation Embryo Transfer Technology. In this herd-improvement program, a high-yielding cow is administered FSH-like hormones to induce follicular maturation and superovulation (6–8 eggs per cycle). After artificial insemination, embryos at 8–32 cell stages are transferred to surrogate mothers.",
+        aHi: "MOET का पूरा नाम बहु-अंडोत्सर्जन एवं भ्रूण स्थानांतरण तकनीक है। इसमें उच्च नस्ल की गाय को FSH हार्मोन देकर एक चक्र में 6–8 अंडाणु उत्पन्न कराए जाते हैं और निषेचन के बाद 8–32 कोशिकीय भ्रूणों को सरोगेट माताओं में स्थानांतरित किया जाता है।"
+      },
+      {
+        year: "2024", marks: 2,
+        qEn: "What is the relationship between thorns of Bougainvillea and tendrils of Cucurbita?",
+        qHi: "बोगनबिलिया के काँटे एवं क्यूकरबिटा के प्रतानों (टेंड्रिल्स) में क्या संबंध है?",
+        aEn: "Thorns of Bougainvillea and tendrils of Cucurbita are homologous organs because both arise from axillary buds (same anatomical origin) but perform different functions (protection vs. climbing), demonstrating divergent evolution.",
+        aHi: "बोगनबिलिया के काँटे और क्यूकरबिटा के प्रतान समजात अंग (Homologous organs) हैं क्योंकि दोनों कक्षस्थ कलिका (तने) से उत्पन्न होते हैं परंतु भिन्न कार्य (रक्षा एवं आरोहण) करते हैं।"
+      },
+      {
+        year: "2024", marks: 5,
+        qEn: "How is a gene of interest amplified by using PCR?",
+        qHi: "लाभकारी जीन का प्रवर्धन पीसीआर (PCR) के द्वारा कैसे किया जाता है?",
+        aEn: "Polymerase Chain Reaction (PCR) amplifies a specific DNA segment in vitro using primers and thermostable Taq polymerase across three repeating steps:\n1. Denaturation (~94°C): Double-stranded DNA separates into single strands.\n2. Annealing (~50–60°C): Complementary oligonucleotide primers bind to target ends.\n3. Extension (~72°C): Taq polymerase extends primers using dNTPs. Repeating 30 cycles generates over a billion copies.",
+        aHi: "पीसीआर (PCR) तकनीक द्वारा तीन चरणों में लाभकारी जीन की लाखों प्रतियाँ बनाई जाती हैं:\n1. निष्क्रियकरण/डिनैचुरेशन (~94°C): डीएनए की दोनों श्रृंखलाएँ अलग होती हैं।\n2. एनीलिंग (~50–60°C): प्राइमर पूरक अनुक्रमों से जुड़ते हैं।\n3. प्रसार/एक्सटेंशन (~72°C): Taq DNA polymerase नई डीएनए श्रृंखला का निर्माण करता है।"
+      },
+      {
+        year: "2023", marks: 2,
+        qEn: "Write a short note on Bt cotton.",
+        qHi: "बीटी कपास (Bt cotton) पर संक्षेप में टिप्पणी लिखें।",
+        aEn: "Bt cotton is a genetically modified pest-resistant crop containing 'cry' genes (like cryIAc, cryIIAb) isolated from the soil bacterium Bacillus thuringiensis. It produces an insecticidal protein that activates in the alkaline gut of bollworms, creating pores and killing the pest.",
+        aHi: "बीटी कपास एक आनुवंशिक रूप से रूपांतरित फसल है जिसमें बैसिलस थुरिंजिएंसिस जीवाणु के 'cry' जीन डाले गए हैं। यह कीटों की क्षारीय आंत में सक्रिय होकर छिद्र बनाता है और कपास को बॉलवर्म से बचाता है।"
+      },
+      {
+        year: "2023", marks: 5,
+        qEn: "Differentiate between a substitution mutation and a frameshift mutation.",
+        qHi: "प्रतिस्थापन उत्परिवर्तन तथा फ्रेम-विस्थापन उत्परिवर्तन में अंतर बताएँ।",
+        aEn: "1. Substitution Mutation: One nucleotide base pair is replaced by another (point mutation). Usually alters a single codon/amino acid (e.g., Sickle cell anemia).\n2. Frameshift Mutation: Insertion or deletion of one or two base pairs shifts the entire ribosomal reading frame downstream, altering every amino acid after the mutation site (e.g., Thalassemia).",
+        aHi: "1. प्रतिस्थापन उत्परिवर्तन: इसमें एक न्यूक्लियोटाइड क्षारक दूसरे से प्रतिस्थापित होता है, जिससे सामान्यतः केवल एक अमीनो अम्ल बदलता है (जैसे सिकल सेल एनीमिया)।\n2. फ्रेम-विस्थापन उत्परिवर्तन: एक या अधिक क्षारकों के जुड़ने या हटने से संपूर्ण रीडिंग फ्रेम बदल जाता है, जिससे आगे के सभी अमीनो अम्ल बदल जाते हैं।"
+      }
+    ];
+
+    /* =========================================================================
+       5. STATE MANAGEMENT & TEST ENGINE
+       ========================================================================= */
+    let selectedMode = 'practice'; // 'practice' | 'exam'
+    let attemptLimit = 35;         // 35 | 0 (0 = unlimited)
+    let activePaperKey = '2025';
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = {};          // { qIndex: optionIndex }
+    let markedReview = {};         // { qIndex: true }
+    let timerInterval = null;
+    let secondsRemaining = 45 * 60;
+    let currentReviewFilter = 'all';
+
+    // Load custom user-imported questions from localStorage if present
+    try {
+      const savedCustom = JSON.parse(localStorage.getItem('biosphere_custom_mcqs') || '[]');
+      if (Array.isArray(savedCustom) && savedCustom.length > 0) {
+        MCQ_BANK.push(...savedCustom);
+      }
+    } catch (e) {}
+
+    function selectMode(mode) {
+      selectedMode = mode;
+      const pBtn = document.getElementById('mode-btn-practice');
+      const eBtn = document.getElementById('mode-btn-exam');
+      const desc = document.getElementById('mode-desc');
+
+      if (mode === 'practice') {
+        pBtn.className = 'ripple-btn py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-sky-600 text-white shadow transition';
+        eBtn.className = 'ripple-btn py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-white/70 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:bg-sky-50 transition';
+        desc.textContent = 'Instant answer reveal + English/Hindi explanations after each click.';
+      } else {
+        eBtn.className = 'ripple-btn py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-sky-600 text-white shadow transition';
+        pBtn.className = 'ripple-btn py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-white/70 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:bg-sky-50 transition';
+        desc.textContent = 'Real exam simulation: answers & explanations revealed only after submission.';
+      }
+    }
+
+    function selectLimit(limit) {
+      attemptLimit = limit;
+      const b35 = document.getElementById('limit-btn-35');
+      const bAll = document.getElementById('limit-btn-all');
+      const desc = document.getElementById('limit-desc');
+
+      if (limit === 35) {
+        b35.className = 'ripple-btn py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-sky-600 text-white shadow transition';
+        bAll.className = 'ripple-btn py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-white/70 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:bg-sky-50 transition';
+        desc.textContent = 'Auto-locks at 35 answered questions (1 mark each = 35 Marks max).';
+      } else {
+        bAll.className = 'ripple-btn py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-sky-600 text-white shadow transition';
+        b35.className = 'ripple-btn py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-white/70 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:bg-sky-50 transition';
+        desc.textContent = 'Attempt every question in the selected paper without a 35-question cap.';
+      }
+    }
+
+    function renderHomeCards() {
+      const papers = [
+        {
+          key: '2025',
+          code: 'PW/PYQ2025',
+          title: '2025 Board Paper',
+          subtitle: 'Latest Class 12 Biology PYQ Set',
+          count: MCQ_BANK.filter(q => q.year === '2025').length,
+          accent: 'from-sky-500 to-blue-600'
+        },
+        {
+          key: '2024',
+          code: 'PW/PYQ2024',
+          title: '2024 Board Paper',
+          subtitle: 'Complete Bilingual Question Set',
+          count: MCQ_BANK.filter(q => q.year === '2024').length,
+          accent: 'from-cyan-500 to-sky-600'
+        },
+        {
+          key: '2023',
+          code: 'PW/PYQ2023',
+          title: '2023 Board Paper',
+          subtitle: 'High-Yield PYQ Archive Set',
+          count: MCQ_BANK.filter(q => q.year === '2023').length,
+          accent: 'from-blue-500 to-indigo-600'
+        },
+        {
+          key: 'mixed',
+          code: 'ALL-PYQ-MIX',
+          title: 'Combined Full Mock',
+          subtitle: 'Shuffled 2023 + 2024 + 2025',
+          count: MCQ_BANK.length,
+          accent: 'from-teal-500 to-emerald-600'
+        }
+      ];
+
+      const grid = document.getElementById('paper-cards-grid');
+      grid.innerHTML = papers.map(p => `
+        <div class="glass-card rounded-3xl p-5 flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-sky-100/80 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 text-[11px] font-extrabold tracking-wide">
+                ${p.code}
+              </span>
+              <span class="text-xs font-bold text-slate-500 dark:text-slate-400">${p.count} MCQs</span>
+            </div>
+            <div>
+              <h4 class="text-lg font-extrabold text-slate-900 dark:text-white">${p.title}</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${p.subtitle}</p>
+            </div>
+          </div>
+          <button onclick="startTest('${p.key}')" class="ripple-btn mt-5 w-full py-2.5 px-4 rounded-xl bg-gradient-to-r ${p.accent} text-white text-xs sm:text-sm font-bold shadow-md shadow-sky-500/20 hover:opacity-95 transition">
+            Start Mock Test →
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function startTest(paperKey) {
+      activePaperKey = paperKey;
+      if (paperKey === 'mixed') {
+        currentQuestions = [...MCQ_BANK].sort(() => Math.random() - 0.5);
+      } else {
+        currentQuestions = MCQ_BANK.filter(q => q.year === paperKey);
+      }
+
+      if (currentQuestions.length === 0) {
+        showModal('No Questions Available', '<p>No questions found for this paper.</p>', [
+          { label: 'OK', primary: true, action: closeModal }
+        ]);
+        return;
+      }
+
+      currentIndex = 0;
+      userAnswers = {};
+      markedReview = {};
+
+      const effectiveCap = attemptLimit > 0 ? Math.min(attemptLimit, currentQuestions.length) : currentQuestions.length;
+      secondsRemaining = effectiveCap * 60; // 1 minute per question
+
+      document.getElementById('active-paper-badge').textContent = paperKey === 'mixed' ? 'COMBINED PYQ' : `PW/PYQ${paperKey}`;
+      document.getElementById('active-mode-badge').textContent = selectedMode === 'practice' ? 'Practice Mode' : 'Exam Mode';
+      document.getElementById('active-paper-title').textContent =
+        paperKey === 'mixed' ? 'Combined 2023–2025 Biology Mock' : `Class 12 Biology — ${paperKey} PYQ Paper`;
+      document.getElementById('palette-summary').textContent = `${currentQuestions.length} MCQs`;
+
+      switchView('view-test');
+      startTimer();
+      renderQuestion();
+      renderOmrGrid();
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        secondsRemaining--;
+        updateTimerDisplay();
+        if (secondsRemaining <= 0) {
+          clearInterval(timerInterval);
+          evaluateAndShowResults();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(Math.max(0, secondsRemaining) / 60);
+      const secs = Math.max(0, secondsRemaining) % 60;
+      const el = document.getElementById('timer-display');
+      el.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      if (secondsRemaining < 60) {
+        el.classList.add('text-rose-500');
+      } else {
+        el.classList.remove('text-rose-500');
+      }
+    }
+
+    function renderQuestion() {
+      const q = currentQuestions[currentIndex];
+      const total = currentQuestions.length;
+      const effectiveCap = attemptLimit > 0 ? Math.min(attemptLimit, total) : total;
+      const answeredCount = Object.keys(userAnswers).length;
+
+      document.getElementById('q-number-label').textContent = `Question ${currentIndex + 1} of ${total}`;
+      document.getElementById('q-year-tag').textContent = `PYQ ${q.year}`;
+      document.getElementById('attempt-counter').textContent = `${answeredCount} / ${effectiveCap}`;
+      document.getElementById('test-progress-bar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+      // Bilingual Question Text
+      const enEl = document.getElementById('q-text-en');
+      const hiEl = document.getElementById('q-text-hi');
+      enEl.textContent = q.qEn;
+      hiEl.textContent = q.qHi;
+      enEl.classList.toggle('hidden', currentLang === 'hi');
+      hiEl.classList.toggle('hidden', currentLang === 'en');
+
+      // Mark review button state
+      const markBtn = document.getElementById('mark-review-btn');
+      if (markedReview[currentIndex]) {
+        markBtn.textContent = '★ Marked for Review';
+        markBtn.classList.add('bg-amber-100', 'dark:bg-amber-900/40');
+      } else {
+        markBtn.textContent = 'Mark for Review';
+        markBtn.classList.remove('bg-amber-100', 'dark:bg-amber-900/40');
+      }
+
+      // Nav button disable states
+      document.getElementById('prev-btn').disabled = currentIndex === 0;
+      document.getElementById('next-btn').textContent = currentIndex === total - 1 ? 'Finish & Review' : 'Next →';
+
+      // Render Options
+      const userChoice = userAnswers[currentIndex];
+      const hasAnswered = userChoice !== undefined;
+      const showImmediateFeedback = selectedMode === 'practice' && hasAnswered;
+      const labels = ['A', 'B', 'C', 'D'];
+
+      const optsContainer = document.getElementById('options-container');
+      optsContainer.innerHTML = q.optsEn.map((optEn, idx) => {
+        const optHi = q.optsHi[idx] || '';
+        let cardStyle = 'glass-pill hover:border-sky-400 dark:hover:border-sky-500 cursor-pointer';
+        let badgeStyle = 'bg-sky-100 dark:bg-slate-800 text-sky-700 dark:text-sky-300';
+
+        if (showImmediateFeedback) {
+          if (idx === q.ans) {
+            cardStyle = 'bg-emerald-50/90 dark:bg-emerald-950/50 border-2 border-emerald-500';
+            badgeStyle = 'bg-emerald-500 text-white';
+          } else if (idx === userChoice && userChoice !== q.ans) {
+            cardStyle = 'bg-rose-50/90 dark:bg-rose-950/50 border-2 border-rose-500';
+            badgeStyle = 'bg-rose-500 text-white';
+          }
+        } else if (userChoice === idx) {
+          cardStyle = 'bg-sky-100/90 dark:bg-sky-900/50 border-2 border-sky-500 shadow-sm';
+          badgeStyle = 'bg-sky-600 text-white';
+        }
+
+        const optEnHtml = currentLang !== 'hi' ? `<div class="font-semibold text-sm sm:text-base text-slate-800 dark:text-white">${optEn}</div>` : '';
+        const optHiHtml = currentLang !== 'en' ? `<div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">${optHi}</div>` : '';
+
+        return `
+          <div onclick="selectOption(${idx})" class="ripple-btn rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 transition-all ${cardStyle}">
+            <div class="w-8 h-8 rounded-xl flex items-center justify-center font-extrabold text-sm shrink-0 ${badgeStyle}">
+              ${labels[idx]}
+            </div>
+            <div class="flex-1 space-y-0.5">
+              ${optEnHtml}
+              ${optHiHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Practice Mode Explanation Box
+      const expBox = document.getElementById('practice-explanation-box');
+      if (showImmediateFeedback) {
+        expBox.classList.remove('hidden');
+        const expEn = document.getElementById('exp-text-en');
+        const expHi = document.getElementById('exp-text-hi');
+        expEn.textContent = q.expEn;
+        expHi.textContent = q.expHi;
+        expEn.classList.toggle('hidden', currentLang === 'hi');
+        expHi.classList.toggle('hidden', currentLang === 'en');
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      renderOmrGrid();
+    }
+
+    function selectOption(optIdx) {
+      const effectiveCap = attemptLimit > 0 ? Math.min(attemptLimit, currentQuestions.length) : currentQuestions.length;
+      const alreadyAnswered = userAnswers[currentIndex] !== undefined;
+      const answeredCount = Object.keys(userAnswers).length;
+
+      // Enforce Bihar Board 35-attempt cap
+      if (!alreadyAnswered && answeredCount >= effectiveCap) {
+        showModal(
+          'Maximum Attempt Limit Reached',
+          `<p>As per the selected <strong>Board Rule (Any ${effectiveCap} MCQs)</strong>, you have already answered ${effectiveCap} questions.</p>
+           <p class="text-xs text-slate-500">To answer this question, first clear a response from another question or submit your test.</p>`,
+          [
+            { label: 'Continue Reviewing', primary: false, action: closeModal },
+            { label: 'Submit Test Now', primary: true, action: () => { closeModal(); evaluateAndShowResults(); } }
+          ]
+        );
+        return;
+      }
+
+      userAnswers[currentIndex] = optIdx;
+      playWaterTap(optIdx === currentQuestions[currentIndex].ans && selectedMode === 'practice' ? 780 : 600);
+      renderQuestion();
+    }
+
+    function clearCurrentResponse() {
+      delete userAnswers[currentIndex];
+      renderQuestion();
+    }
+
+    function toggleMarkReview() {
+      if (markedReview[currentIndex]) {
+        delete markedReview[currentIndex];
+      } else {
+        markedReview[currentIndex] = true;
+      }
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < currentQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        submitTestPrompt();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      currentIndex = idx;
+      renderQuestion();
+    }
+
+    function renderOmrGrid() {
+      const grid = document.getElementById('omr-grid');
+      grid.innerHTML = currentQuestions.map((_, idx) => {
+        const isCurrent = idx === currentIndex;
+        const isAnswered = userAnswers[idx] !== undefined;
+        const isMarked = markedReview[idx];
+
+        let cls = 'bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+        if (isAnswered) {
+          cls = 'bg-emerald-500 text-white shadow-sm';
+        } else if (isMarked) {
+          cls = 'bg-amber-400 text-slate-900 font-bold';
+        }
+        if (isCurrent) {
+          cls += ' ring-2 ring-sky-500 ring-offset-2 dark:ring-offset-slate-900 scale-105';
+        }
+
+        return `
+          <button onclick="jumpToQuestion(${idx})" class="h-9 rounded-xl text-xs font-bold transition ${cls}">
+            ${idx + 1}
+          </button>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       6. EVALUATION, SCORECARD & REVIEW
+       ========================================================================= */
+    function submitTestPrompt() {
+      const answeredCount = Object.keys(userAnswers).length;
+      const effectiveCap = attemptLimit > 0 ? Math.min(attemptLimit, currentQuestions.length) : currentQuestions.length;
+      showModal(
+        'Submit Mock Test?',
+        `<p>You have answered <strong>${answeredCount}</strong> out of <strong>${effectiveCap}</strong> allowed questions.</p>
+         <p class="text-xs text-slate-500">Are you sure you want to submit and view your detailed scorecard?</p>`,
+        [
+          { label: 'Cancel', primary: false, action: closeModal },
+          { label: 'Yes, Submit Test', primary: true, action: () => { closeModal(); evaluateAndShowResults(); } }
+        ]
+      );
+    }
+
+    function confirmExitTest() {
+      showModal(
+        'Exit Active Test?',
+        '<p>Your current test progress will be lost if you return to the dashboard.</p>',
+        [
+          { label: 'Stay in Test', primary: false, action: closeModal },
+          { label: 'Exit to Home', primary: true, action: () => { closeModal(); clearInterval(timerInterval); goHome(); } }
+        ]
+      );
+    }
+
+    let lastEvaluatedItems = [];
+
+    function evaluateAndShowResults() {
+      clearInterval(timerInterval);
+      playWaterTap(840);
+
+      const effectiveCap = attemptLimit > 0 ? Math.min(attemptLimit, currentQuestions.length) : currentQuestions.length;
+      let correct = 0;
+      let wrong = 0;
+      let skipped = 0;
+      let evaluatedCount = 0;
+
+      lastEvaluatedItems = currentQuestions.map((q, idx) => {
+        const chosen = userAnswers[idx];
+        let status = 'skipped';
+        if (chosen !== undefined) {
+          if (evaluatedCount < effectiveCap) {
+            evaluatedCount++;
+            if (chosen === q.ans) {
+              correct++;
+              status = 'correct';
+            } else {
+              wrong++;
+              status = 'wrong';
+            }
+          } else {
+            status = 'skipped';
+          }
+        } else {
+          skipped++;
+        }
+        return { q, idx, chosen, status };
+      });
+
+      const accuracy = (correct + wrong) > 0 ? Math.round((correct / (correct + wrong)) * 100) : 0;
+
+      document.getElementById('score-obtained').textContent = correct;
+      document.getElementById('score-total').textContent = `/ ${effectiveCap} Marks`;
+      document.getElementById('stat-correct').textContent = correct;
+      document.getElementById('stat-wrong').textContent = wrong;
+      document.getElementById('stat-skipped').textContent = Math.max(0, effectiveCap - (correct + wrong));
+      document.getElementById('stat-accuracy').textContent = `${accuracy}%`;
+
+      saveHistory({
+        paper: activePaperKey === 'mixed' ? 'Combined PYQ' : `${activePaperKey} Paper`,
+        mode: selectedMode === 'practice' ? 'Practice' : 'Exam',
+        score: `${correct} / ${effectiveCap}`,
+        accuracy: `${accuracy}%`,
+        date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+      });
+
+      switchView('view-results');
+      filterReview('all');
+    }
+
+    function filterReview(filter) {
+      currentReviewFilter = filter;
+      ['all', 'correct', 'wrong', 'skipped'].forEach(f => {
+        const btn = document.getElementById(`rev-filter-${f}`);
+        if (f === filter) {
+          btn.className = 'px-3 py-1.5 rounded-lg bg-sky-500 text-white';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300';
+        }
+      });
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const container = document.getElementById('review-list-container');
+      const labels = ['A', 'B', 'C', 'D'];
+      const filtered = lastEvaluatedItems.filter(item =>
+        currentReviewFilter === 'all' ? true : item.status === currentReviewFilter
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="glass-card rounded-2xl p-6 text-center text-sm text-slate-500">No questions match this filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(({ q, idx, chosen, status }) => {
+        const badge = status === 'correct'
+          ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">✓ Correct (+1)</span>'
+          : status === 'wrong'
+          ? '<span class="px-2.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 text-xs font-bold">✕ Incorrect (0)</span>'
+          : '<span class="px-2.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold">Unattempted</span>';
+
+        const qEnHtml = currentLang !== 'hi' ? `<p class="font-bold text-slate-900 dark:text-white">${idx + 1}. ${q.qEn}</p>` : '';
+        const qHiHtml = currentLang !== 'en' ? `<p class="text-sm text-slate-600 dark:text-slate-300">${idx + 1}. ${q.qHi}</p>` : '';
+
+        const userOptText = chosen !== undefined ? `(${labels[chosen]}) ${q.optsEn[chosen]} / ${q.optsHi[chosen]}` : 'None';
+        const correctOptText = `(${labels[q.ans]}) ${q.optsEn[q.ans]} / ${q.optsHi[q.ans]}`;
+
+        const expEnHtml = currentLang !== 'hi' ? `<p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">${q.expEn}</p>` : '';
+        const expHiHtml = currentLang !== 'en' ? `<p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">${q.expHi}</p>` : '';
+
+        return `
+          <div class="glass-card rounded-3xl p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-sky-600 dark:text-sky-400">PYQ ${q.year} • Q#${idx + 1}</span>
+              ${badge}
+            </div>
+            <div class="space-y-1">
+              ${qEnHtml}
+              ${qHiHtml}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <div class="p-2.5 rounded-xl bg-white/60 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-700">
+                <span class="text-slate-400 block font-semibold">Your Answer:</span>
+                <span class="font-bold ${status === 'correct' ? 'text-emerald-600' : status === 'wrong' ? 'text-rose-500' : 'text-slate-500'}">${userOptText}</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/50">
+                <span class="text-emerald-600 dark:text-emerald-400 block font-semibold">Correct Answer:</span>
+                <span class="font-bold text-emerald-700 dark:text-emerald-300">${correctOptText}</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-2xl bg-sky-50/70 dark:bg-sky-950/40 border border-sky-100 dark:border-sky-900/60">
+              ${expEnHtml}
+              ${expHiHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function retakeCurrentPaper() {
+      startTest(activePaperKey);
+    }
+
+    /* =========================================================================
+       7. SECTION B SUBJECTIVE BANK RENDERER
+       ========================================================================= */
+    function openSubjectiveHub() {
+      switchView('view-subjective');
+      renderSubjectiveList();
+    }
+
+    function renderSubjectiveList() {
+      const yearFilter = document.getElementById('subj-year-filter').value;
+      const marksFilter = document.getElementById('subj-marks-filter').value;
+      const container = document.getElementById('subjective-list-container');
+
+      const filtered = SUBJECTIVE_BANK.filter(item => {
+        const yMatch = yearFilter === 'all' || item.year === yearFilter;
+        const mMatch = marksFilter === 'all' || String(item.marks) === marksFilter;
+        return yMatch && mMatch;
+      });
+
+      container.innerHTML = filtered.map((item, i) => {
+        const qEnHtml = currentLang !== 'hi' ? `<h4 class="font-bold text-base text-slate-900 dark:text-white">${i + 1}. ${item.qEn}</h4>` : '';
+        const qHiHtml = currentLang !== 'en' ? `<p class="text-sm font-semibold text-sky-800 dark:text-sky-300">${i + 1}. ${item.qHi}</p>` : '';
+        const aEnHtml = currentLang !== 'hi' ? `<p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed">${item.aEn}</p>` : '';
+        const aHiHtml = currentLang !== 'en' ? `<p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 whitespace-pre-line leading-relaxed border-t border-sky-200/50 dark:border-sky-800/50 pt-2 mt-2">${item.aHi}</p>` : '';
+
+        return `
+          <details class="glass-card rounded-3xl p-5 group" ${i === 0 ? 'open' : ''}>
+            <summary class="list-none cursor-pointer flex items-start justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-sky-100 dark:bg-sky-900/60 text-sky-700 dark:text-sky-300 text-xs font-bold">PYQ ${item.year}</span>
+                  <span class="px-2.5 py-0.5 rounded-lg bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 text-xs font-bold">${item.marks} Marks</span>
+                </div>
+                ${qEnHtml}
+                ${qHiHtml}
+              </div>
+              <span class="p-2 rounded-xl glass-pill text-sky-600 dark:text-sky-300 text-xs font-bold shrink-0 group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <div class="mt-4 pt-3 border-t border-sky-100 dark:border-slate-800 bg-sky-50/60 dark:bg-slate-900/40 rounded-2xl p-4">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1.5">Model Answer</div>
+              ${aEnHtml}
+              ${aHiHtml}
+            </div>
+          </details>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       8. LOCAL STORAGE HISTORY & JSON QUESTION IMPORTER
+       ========================================================================= */
+    function saveHistory(entry) {
+      try {
+        const list = JSON.parse(localStorage.getItem('biosphere_history') || '[]');
+        list.unshift(entry);
+        localStorage.setItem('biosphere_history', JSON.stringify(list.slice(0, 10)));
+        renderHistory();
+      } catch (e) {}
+    }
+
+    function renderHistory() {
+      const container = document.getElementById('history-container');
+      try {
+        const list = JSON.parse(localStorage.getItem('biosphere_history') || '[]');
+        if (list.length === 0) {
+          container.innerHTML = '<p class="text-sm text-slate-500 dark:text-slate-400">No tests completed yet. Select a paper above to begin!</p>';
+          return;
+        }
+        container.innerHTML = `
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-sky-100 dark:border-slate-800 text-slate-400">
+                  <th class="py-2 pr-3">Paper</th>
+                  <th class="py-2 pr-3">Mode</th>
+                  <th class="py-2 pr-3">Score</th>
+                  <th class="py-2 pr-3">Accuracy</th>
+                  <th class="py-2">Date</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-sky-100/60 dark:divide-slate-800/60">
+                ${list.map(item => `
+                  <tr>
+                    <td class="py-2.5 pr-3 font-bold text-slate-800 dark:text-white">${item.paper}</td>
+                    <td class="py-2.5 pr-3">${item.mode}</td>
+                    <td class="py-2.5 pr-3 font-extrabold text-sky-600 dark:text-sky-400">${item.score}</td>
+                    <td class="py-2.5 pr-3 text-emerald-600 dark:text-emerald-400 font-semibold">${item.accuracy}</td>
+                    <td class="py-2.5 text-slate-400">${item.date}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } catch (e) {}
+    }
+
+    function clearHistory() {
+      localStorage.removeItem('biosphere_history');
+      renderHistory();
+    }
+
+    function openJsonModal() {
+      const sampleJson = JSON.stringify([
+        {
+          id: "2025-custom-1",
+          year: "2025",
+          qEn: "Which of the following is a biotic component of an ecosystem?",
+          qHi: "निम्नलिखित में से कौन पारिस्थितिक तंत्र का जैविक घटक है?",
+          optsEn: ["Air", "Sunlight", "Water", "Producer"],
+          optsHi: ["वायु", "सूर्य का प्रकाश", "जल", "उत्पादक"],
+          ans: 3,
+          expEn: "Producers (green plants) are living biotic components, while air, water, and sunlight are abiotic.",
+          expHi: "उत्पादक (हरे पौधे) सजीव जैविक घटक हैं।"
+        }
+      ], null, 2);
+
+      showModal(
+        'Add / Import More PYQ Questions (JSON)',
+        `<p class="text-xs text-slate-500">Paste a JSON array of questions below to expand the question bank in your browser:</p>
+         <textarea id="json-import-input" rows="8" class="w-full p-3 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-sky-200 dark:border-slate-700 font-mono text-xs outline-none">${sampleJson}</textarea>`,
+        [
+          { label: 'Cancel', primary: false, action: closeModal },
+          { label: 'Import Questions', primary: true, action: importCustomJson }
+        ]
+      );
+    }
+
+    function importCustomJson() {
+      try {
+        const raw = document.getElementById('json-import-input').value;
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) throw new Error('Input must be a JSON array.');
+        MCQ_BANK.push(...parsed);
+        const existing = JSON.parse(localStorage.getItem('biosphere_custom_mcqs') || '[]');
+        localStorage.setItem('biosphere_custom_mcqs', JSON.stringify([...existing, ...parsed]));
+        closeModal();
+        renderHomeCards();
+      } catch (err) {
+        showModal('Invalid JSON Format', `<p class="text-rose-500">${err.message}</p>`, [
+          { label: 'OK', primary: true, action: closeModal }
+        ]);
+      }
+    }
+
+    /* =========================================================================
+       9. VIEW NAVIGATION & CUSTOM MODAL HELPERS
+       ========================================================================= */
+    function switchView(viewId) {
+      ['view-home', 'view-test', 'view-results', 'view-subjective'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== viewId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      clearInterval(timerInterval);
+      switchView('view-home');
+      renderHomeCards();
+      renderHistory();
+    }
+
+    function showModal(title, bodyHtml, buttons) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = bodyHtml;
+      const actionsEl = document.getElementById('modal-actions');
+      actionsEl.innerHTML = '';
+      buttons.forEach(btn => {
+        const b = document.createElement('button');
+        b.textContent = btn.label;
+        b.className = btn.primary
+          ? 'ripple-btn px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold shadow transition'
+          : 'ripple-btn px-4 py-2 rounded-xl glass-pill text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 transition';
+        b.onclick = btn.action;
+        actionsEl.appendChild(b);
+      });
+      document.getElementById('custom-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('custom-modal').classList.add('hidden');
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      renderHomeCards();
+      renderHistory();
+    });
+  </script>
 </body>
 </html>
+```
